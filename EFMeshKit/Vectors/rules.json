@@ -1,0 +1,496 @@
+{
+ "schema": "efmesh-vectors/1",
+ "generatedBy": "spec/gen-vectors.mjs",
+ "source": "efmesh-setup@1ace26a",
+ "what": "classifyChannel, version rules, wifiSet/noWifi, constants",
+ "notes": "Bytes are standard base64. Enums are integers (protobuf numbers). Field names are protobuf lowerCamelCase. See spec/VECTORS.md.",
+ "constants": {
+  "EF": {
+   "buildVersion": "2.8.4",
+   "floor": "2.7.0",
+   "preset": 4,
+   "region": 1,
+   "forestChatKeyB64": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+   "publicNames": [
+    "",
+    "MediumFast",
+    "forest-chat",
+    "Weather"
+   ],
+   "publicPrecisionMax": 19
+  },
+  "PUBLIC_NAMES": [
+   "mediumfast",
+   "longfast",
+   "longturbo",
+   "longslow",
+   "longmoderate",
+   "mediumslow",
+   "shortfast",
+   "shortslow",
+   "shortturbo",
+   "forest-chat",
+   "weather",
+   "primary",
+   "primary channel"
+  ],
+  "NAME_MAX_BYTES": 11,
+  "PLACEHOLDER_NAME": "chgme-squad",
+  "PLACEHOLDER_KEY_B64": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+  "FOREST_CHAT_KEY_B64": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+  "FOREST_CHAT_PRECISION": 19,
+  "URL_PREFIX": "https://meshtastic.org/e/"
+ },
+ "classify": [
+  {
+   "channel": {
+    "index": 0,
+    "role": 1,
+    "settings": {
+     "name": "",
+     "psk": "AQ==",
+     "uplinkEnabled": true,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "primary"
+  },
+  {
+   "channel": {
+    "index": 0,
+    "role": 1,
+    "settings": {
+     "name": "x",
+     "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "primary"
+  },
+  {
+   "channel": {
+    "index": 3,
+    "role": 0,
+    "settings": {
+     "name": "",
+     "psk": "",
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "disabled"
+  },
+  {
+   "channel": {
+    "index": 1,
+    "role": 2,
+    "settings": {
+     "name": "owls",
+     "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 32
+     }
+    }
+   },
+   "expect": "squad"
+  },
+  {
+   "channel": {
+    "index": 2,
+    "role": 2,
+    "settings": {
+     "name": "forest-chat",
+     "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+     "uplinkEnabled": true,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 19
+     }
+    }
+   },
+   "expect": "forest-chat"
+  },
+  {
+   "channel": {
+    "index": 2,
+    "role": 2,
+    "settings": {
+     "name": "renamed",
+     "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "forest-chat"
+  },
+  {
+   "channel": {
+    "index": 3,
+    "role": 2,
+    "settings": {
+     "name": "Weather",
+     "psk": "Ww==",
+     "uplinkEnabled": true,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "weather"
+  },
+  {
+   "channel": {
+    "index": 3,
+    "role": 2,
+    "settings": {
+     "name": "Weather",
+     "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "squad"
+  },
+  {
+   "channel": {
+    "index": 4,
+    "role": 2,
+    "settings": {
+     "name": "LongFast",
+     "psk": "AQ==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "public-other"
+  },
+  {
+   "channel": {
+    "index": 4,
+    "role": 2,
+    "settings": {
+     "name": "open",
+     "psk": "",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "public-other"
+  },
+  {
+   "channel": {
+    "index": 5,
+    "role": 2,
+    "settings": {
+     "name": "chgme-squad",
+     "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "squad-placeholder"
+  },
+  {
+   "channel": {
+    "index": 5,
+    "role": 2,
+    "settings": {
+     "name": "whatever",
+     "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "squad-placeholder"
+  },
+  {
+   "channel": {
+    "index": 6,
+    "role": 2,
+    "settings": {
+     "name": "owls",
+     "psk": "QEFCQ0RFRkdISUpLTE1OTw==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "squad"
+  }
+ ],
+ "versions": [
+  {
+   "version": "2.8.4",
+   "expect": {
+    "parsed": [
+     2,
+     8,
+     4
+    ],
+    "vsBuild": 0,
+    "vsFloor": 1,
+    "vs3": -1,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "2.8.4.ef27-cf1f92e",
+   "expect": {
+    "parsed": [
+     2,
+     8,
+     4
+    ],
+    "vsBuild": 0,
+    "vsFloor": 1,
+    "vs3": -1,
+    "isEfBuild": true
+   }
+  },
+  {
+   "version": "2.8.4.24904d0",
+   "expect": {
+    "parsed": [
+     2,
+     8,
+     4
+    ],
+    "vsBuild": 0,
+    "vsFloor": 1,
+    "vs3": -1,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "2.7.0",
+   "expect": {
+    "parsed": [
+     2,
+     7,
+     0
+    ],
+    "vsBuild": -1,
+    "vsFloor": 0,
+    "vs3": -1,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "2.10.1",
+   "expect": {
+    "parsed": [
+     2,
+     10,
+     1
+    ],
+    "vsBuild": 1,
+    "vsFloor": 1,
+    "vs3": -1,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "3.0.0",
+   "expect": {
+    "parsed": [
+     3,
+     0,
+     0
+    ],
+    "vsBuild": 1,
+    "vsFloor": 1,
+    "vs3": 0,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "v2.8.4",
+   "expect": {
+    "parsed": null,
+    "vsBuild": null,
+    "vsFloor": null,
+    "vs3": null,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "",
+   "expect": {
+    "parsed": null,
+    "vsBuild": null,
+    "vsFloor": null,
+    "vs3": null,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "2.8",
+   "expect": {
+    "parsed": null,
+    "vsBuild": null,
+    "vsFloor": null,
+    "vs3": null,
+    "isEfBuild": false
+   }
+  },
+  {
+   "version": "garbage",
+   "expect": {
+    "parsed": null,
+    "vsBuild": null,
+    "vsFloor": null,
+    "vs3": null,
+    "isEfBuild": false
+   }
+  }
+ ],
+ "wifi": [
+  {
+   "snapshot": {
+    "network": {
+     "wifiEnabled": true,
+     "wifiSsid": "camp-gw"
+    }
+   },
+   "expect": {
+    "wifiSet": true,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "network": {
+     "wifiEnabled": true,
+     "wifiSsid": ""
+    }
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": "camp-gw"
+    }
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {},
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "hasWifi": false
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": true
+   }
+  },
+  {
+   "snapshot": {
+    "hasWifi": true
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "hwModel": 128
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": true
+   }
+  },
+  {
+   "snapshot": {
+    "hwModel": 9
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": true
+   }
+  },
+  {
+   "snapshot": {
+    "hwModel": 43
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "hwModel": 0
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "hwModel": 999
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  },
+  {
+   "snapshot": {
+    "hasWifi": true,
+    "hwModel": 128
+   },
+   "expect": {
+    "wifiSet": false,
+    "noWifi": false
+   }
+  }
+ ]
+}

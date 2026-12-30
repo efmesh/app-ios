@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- EF Mesh privacy manifest, default build (UPLINK_AVAILABLE=YES). The phone uplink ("Share network health
+     through my phone") sends the radio's forest-chat positions (about 90 m) and map reports to EF Mesh's own
+     broker: Precise Location, linked (deletion works by node ID), App Functionality + Analytics, never
+     tracking (docs/STORE-READINESS.md 3.2, decision D2). Message text is not kept. A build with
+     UPLINK_AVAILABLE=NO uses PrivacyInfo-NoUplink.xcprivacy instead (project.yml post-build step).
+     Required-reason APIs: UserDefaults / @AppStorage (CA92.1: the app's own settings, read
+     and written only by this app). No file timestamp, boot time, disk space or keyboard APIs. -->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePreciseLocation</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

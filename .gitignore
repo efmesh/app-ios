@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+tools/
+*.xcodeproj
+xcuserdata/
+DerivedData/
+.DS_Store
+screenshots/*
+!screenshots/README-set/

@@ -1,0 +1,1372 @@
+{
+ "schema": "efmesh-vectors/1",
+ "generatedBy": "spec/gen-vectors.mjs",
+ "source": "efmesh-setup@1ace26a",
+ "what": "squad.js: names, keys, invite/setup URLs, links; client.js: squad slot + write",
+ "notes": "Bytes are standard base64. Enums are integers (protobuf numbers). Field names are protobuf lowerCamelCase. See spec/VECTORS.md.",
+ "names": [
+  {
+   "name": "owls",
+   "options": {},
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "Give your squad a name."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "   ",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "Give your squad a name."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "  owls  ",
+   "options": {},
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "exactly11ch",
+   "options": {},
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "twelve chars",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "Squad names can be at most 11 characters (fewer with emoji)."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "🦉🦉🦉",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "Squad names can be at most 11 characters (fewer with emoji)."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "🦉🦉 owl",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "Squad names can be at most 11 characters (fewer with emoji)."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "MediumFast",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "That name belongs to a public channel. Pick something only your squad knows."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "forest-chat",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "That name belongs to a public channel. Pick something only your squad knows."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "FOREST-CHAT",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "That name belongs to a public channel. Pick something only your squad knows."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "Weather",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "That name belongs to a public channel. Pick something only your squad knows."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "Primary Channel",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "Squad names can be at most 11 characters (fewer with emoji).",
+     "That name belongs to a public channel. Pick something only your squad knows."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "longfast",
+   "options": {},
+   "expect": {
+    "ok": false,
+    "errors": [
+     "That name belongs to a public channel. Pick something only your squad knows."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "chgme-squad",
+   "options": {},
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "That's the sample squad name. Pick your own."
+    ]
+   }
+  },
+  {
+   "name": "Owls",
+   "options": {
+    "previouslyTyped": "owls"
+   },
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+     "Capitals don't match what you typed before. Squad names must match exactly, capitals included."
+    ]
+   }
+  },
+  {
+   "name": "owls",
+   "options": {
+    "previouslyTyped": "owls"
+   },
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "owls",
+   "options": {
+    "previouslyTyped": "foxes"
+   },
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "Zoë",
+   "options": {},
+   "expect": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+   }
+  }
+ ],
+ "keys": [
+  {
+   "text": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+   "expect": {
+    "ok": true,
+    "bytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "text": "QEFCQ0RFRkdISUpLTE1OTw==",
+   "expect": {
+    "ok": true,
+    "bytes": "QEFCQ0RFRkdISUpLTE1OTw==",
+    "errors": [],
+    "warnings": [
+     "This is a 128-bit key. It works, but new squads get 256-bit."
+    ]
+   }
+  },
+  {
+   "text": "AQ==",
+   "expect": {
+    "ok": false,
+    "bytes": "AQ==",
+    "errors": [
+     "That's a public default key, so anyone could read your squad. Make a new squad instead."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "text": "",
+   "expect": {
+    "ok": false,
+    "bytes": "",
+    "errors": [
+     "That key is empty: the channel would be unencrypted."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "text": "Ww==",
+   "expect": {
+    "ok": false,
+    "bytes": "Ww==",
+    "errors": [
+     "That's a public default key, so anyone could read your squad. Make a new squad instead."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "text": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+   "expect": {
+    "ok": false,
+    "bytes": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+    "errors": [
+     "That's the sample key from the public QR, so anyone who skipped this step can see you. Make a new squad."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "text": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+   "expect": {
+    "ok": true,
+    "bytes": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "text": "AQID",
+   "expect": {
+    "ok": false,
+    "bytes": "AQID",
+    "errors": [
+     "Keys are 16 or 32 bytes; this one is 3."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "text": "not base64!!",
+   "expect": {
+    "ok": false,
+    "bytes": null,
+    "errors": [
+     "That doesn't look like a Meshtastic key. Copy it again from your friend."
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "text": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+   "expect": {
+    "ok": true,
+    "bytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "text": " oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=\n",
+   "expect": {
+    "ok": true,
+    "bytes": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ ],
+ "inviteUrls": [
+  {
+   "name": "owls",
+   "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+   "expect": {
+    "url": "https://meshtastic.org/e/?add=true#CiwSIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gGgRvd2xzOgIIIA",
+    "decoded": {
+     "add": true,
+     "channelSet": {
+      "settings": [
+       {
+        "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+        "name": "owls",
+        "moduleSettings": {
+         "positionPrecision": 32
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "foxes",
+   "keyBytes": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+   "expect": {
+    "url": "https://meshtastic.org/e/?add=true#Ci0SIKChoqOkpaanqKmqq6ytrq-wsbKztLW2t7i5uru8vb6_GgVmb3hlczoCCCA",
+    "decoded": {
+     "add": true,
+     "channelSet": {
+      "settings": [
+       {
+        "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+        "name": "foxes",
+        "moduleSettings": {
+         "positionPrecision": 32
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "🦉 crew",
+   "keyBytes": "QEFCQ0RFRkdISUpLTE1OTw==",
+   "expect": {
+    "url": "https://meshtastic.org/e/?add=true#CiESEEBBQkNERUZHSElKS0xNTk8aCfCfpokgY3JldzoCCCA",
+    "decoded": {
+     "add": true,
+     "channelSet": {
+      "settings": [
+       {
+        "psk": "QEFCQ0RFRkdISUpLTE1OTw==",
+        "name": "🦉 crew",
+        "moduleSettings": {
+         "positionPrecision": 32
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "setupUrls": [
+  {
+   "input": {},
+   "expect": {
+    "url": "https://meshtastic.org/e/#CgUSAQE6AAoxEiCCvQq4WRMgz0unaGPmqXDjWM171OuXdwk_NJVaVSTAxRoLY2hnbWUtc3F1YWQ6AAozEiChTTdb1vyzS-kvQiOEEggdm25b-we6LdAOGaVo4t-WSRoLZm9yZXN0LWNoYXQ6AggTCg4SAVsaB1dlYXRoZXI6ABINCAEQBDgBQANIAcgGAQ",
+    "decoded": {
+     "add": false,
+     "channelSet": {
+      "settings": [
+       {
+        "psk": "AQ==",
+        "moduleSettings": {}
+       },
+       {
+        "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+        "name": "chgme-squad",
+        "moduleSettings": {}
+       },
+       {
+        "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+        "name": "forest-chat",
+        "moduleSettings": {
+         "positionPrecision": 19
+        }
+       },
+       {
+        "psk": "Ww==",
+        "name": "Weather",
+        "moduleSettings": {}
+       }
+      ],
+      "loraConfig": {
+       "usePreset": true,
+       "modemPreset": 4,
+       "region": 1,
+       "hopLimit": 3,
+       "txEnabled": true,
+       "configOkToMqtt": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "squadName": "owls",
+    "squadKey": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+   },
+   "expect": {
+    "url": "https://meshtastic.org/e/#CgUSAQE6AAosEiABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIBoEb3dsczoCCCAKMxIgoU03W9b8s0vpL0IjhBIIHZtuW_sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0OgIIEwoOEgFbGgdXZWF0aGVyOgASDQgBEAQ4AUADSAHIBgE",
+    "decoded": {
+     "add": false,
+     "channelSet": {
+      "settings": [
+       {
+        "psk": "AQ==",
+        "moduleSettings": {}
+       },
+       {
+        "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+        "name": "owls",
+        "moduleSettings": {
+         "positionPrecision": 32
+        }
+       },
+       {
+        "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+        "name": "forest-chat",
+        "moduleSettings": {
+         "positionPrecision": 19
+        }
+       },
+       {
+        "psk": "Ww==",
+        "name": "Weather",
+        "moduleSettings": {}
+       }
+      ],
+      "loraConfig": {
+       "usePreset": true,
+       "modemPreset": 4,
+       "region": 1,
+       "hopLimit": 3,
+       "txEnabled": true,
+       "configOkToMqtt": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "squadName": "foxes",
+    "squadKey": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8="
+   },
+   "expect": {
+    "url": "https://meshtastic.org/e/#CgUSAQE6AAotEiCgoaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2-vxoFZm94ZXM6AgggCjMSIKFNN1vW_LNL6S9CI4QSCB2bblv7B7ot0A4ZpWji35ZJGgtmb3Jlc3QtY2hhdDoCCBMKDhIBWxoHV2VhdGhlcjoAEg0IARAEOAFAA0gByAYB",
+    "decoded": {
+     "add": false,
+     "channelSet": {
+      "settings": [
+       {
+        "psk": "AQ==",
+        "moduleSettings": {}
+       },
+       {
+        "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+        "name": "foxes",
+        "moduleSettings": {
+         "positionPrecision": 32
+        }
+       },
+       {
+        "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+        "name": "forest-chat",
+        "moduleSettings": {
+         "positionPrecision": 19
+        }
+       },
+       {
+        "psk": "Ww==",
+        "name": "Weather",
+        "moduleSettings": {}
+       }
+      ],
+      "loraConfig": {
+       "usePreset": true,
+       "modemPreset": 4,
+       "region": 1,
+       "hopLimit": 3,
+       "txEnabled": true,
+       "configOkToMqtt": true
+      }
+     }
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "text": "https://meshtastic.org/e/?add=true#CiwSIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gGgRvd2xzOgIIIA",
+   "expect": {
+    "ok": true,
+    "add": true,
+    "squads": [
+     {
+      "name": "owls",
+      "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+     }
+    ],
+    "errors": []
+   }
+  },
+  {
+   "text": "https://meshtastic.org/e/#CgUSAQE6AAosEiABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fIBoEb3dsczoCCCAKMxIgoU03W9b8s0vpL0IjhBIIHZtuW_sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0OgIIEwoOEgFbGgdXZWF0aGVyOgASDQgBEAQ4AUADSAHIBgE",
+   "expect": {
+    "ok": true,
+    "add": false,
+    "squads": [
+     {
+      "name": "owls",
+      "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+     }
+    ],
+    "errors": []
+   }
+  },
+  {
+   "text": "https://meshtastic.org/e/#CgUSAQE6AAoxEiCCvQq4WRMgz0unaGPmqXDjWM171OuXdwk_NJVaVSTAxRoLY2hnbWUtc3F1YWQ6AAozEiChTTdb1vyzS-kvQiOEEggdm25b-we6LdAOGaVo4t-WSRoLZm9yZXN0LWNoYXQ6AggTCg4SAVsaB1dlYXRoZXI6ABINCAEQBDgBQANIAcgGAQ",
+   "expect": {
+    "ok": false,
+    "add": false,
+    "squads": [],
+    "errors": [
+     "That's the sample squad from the public EF QR, not a real squad. Ask your friend for their own squad QR."
+    ]
+   }
+  },
+  {
+   "text": "Join us: https://meshtastic.org/e/?add=true#Ci0SIKChoqOkpaanqKmqq6ytrq-wsbKztLW2t7i5uru8vb6_GgVmb3hlczoCCCA see you",
+   "expect": {
+    "ok": true,
+    "add": true,
+    "squads": [
+     {
+      "name": "foxes",
+      "keyBytes": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8="
+     }
+    ],
+    "errors": []
+   }
+  },
+  {
+   "text": "meshtastic.org/e/?add=true#CiwSIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gGgRvd2xzOgIIIA",
+   "expect": {
+    "ok": true,
+    "add": true,
+    "squads": [
+     {
+      "name": "owls",
+      "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+     }
+    ],
+    "errors": []
+   }
+  },
+  {
+   "text": "https://www.meshtastic.org/e/?add=true#CiwSIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gGgRvd2xzOgIIIA",
+   "expect": {
+    "ok": true,
+    "add": true,
+    "squads": [
+     {
+      "name": "owls",
+      "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+     }
+    ],
+    "errors": []
+   }
+  },
+  {
+   "text": "https://meshtastic.org/e/#CgMSAQE",
+   "expect": {
+    "ok": false,
+    "add": false,
+    "squads": [],
+    "errors": [
+     "That link has only public channels in it, no squad. Ask your friend to share their squad channel."
+    ]
+   }
+  },
+  {
+   "text": "https://example.com/e/#abc",
+   "expect": {
+    "ok": false,
+    "add": null,
+    "squads": [],
+    "errors": [
+     "That isn't a Meshtastic squad link. It should start with meshtastic.org/e/. Ask your friend to share it again."
+    ]
+   }
+  },
+  {
+   "text": "hello",
+   "expect": {
+    "ok": false,
+    "add": null,
+    "squads": [],
+    "errors": [
+     "That isn't a Meshtastic squad link. It should start with meshtastic.org/e/. Ask your friend to share it again."
+    ]
+   }
+  },
+  {
+   "text": "https://meshtastic.org/e/?add=true#CiwSI",
+   "expect": {
+    "ok": false,
+    "add": null,
+    "squads": [],
+    "errors": [
+     "That link looks cut off. Copy the whole thing, or scan the QR again."
+    ]
+   }
+  },
+  {
+   "text": "https://meshtastic.org/e/#CigSIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gGgRvd2xzCikSIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gGgVvd2xzMgoiEiCgoaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2-vwoZEhBAQUJDREVGR0hJSktMTU5PGgVzbWFsbAoKEgMBAgMaA29kZAovEiChTTdb1vyzS-kvQiOEEggdm25b-we6LdAOGaVo4t-WSRoLZm9yZXN0LWNoYXQ",
+   "expect": {
+    "ok": true,
+    "add": false,
+    "squads": [
+     {
+      "name": "owls",
+      "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+     },
+     {
+      "name": "small",
+      "keyBytes": "QEFCQ0RFRkdISUpLTE1OTw=="
+     }
+    ],
+    "errors": []
+   }
+  }
+ ],
+ "slots": [
+  {
+   "name": "placeholder-in-1",
+   "snapshot": {
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "chgme-squad",
+       "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "expect": {
+    "slot": 1,
+    "shareCandidates": []
+   }
+  },
+  {
+   "name": "placeholder-in-3",
+   "snapshot": {
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "chgme-squad",
+       "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "expect": {
+    "slot": 3,
+    "shareCandidates": []
+   }
+  },
+  {
+   "name": "first-free-4",
+   "snapshot": {
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "expect": {
+    "slot": 4,
+    "shareCandidates": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "gap-in-2",
+   "snapshot": {
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "expect": {
+    "slot": 2,
+    "shareCandidates": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "factory",
+   "snapshot": {
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "expect": {
+    "slot": 1,
+    "shareCandidates": []
+   }
+  },
+  {
+   "name": "full",
+   "snapshot": {
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 2,
+      "settings": {
+       "name": "a",
+       "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 2,
+      "settings": {
+       "name": "b",
+       "psk": "QEFCQ0RFRkdISUpLTE1OTw==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 2,
+      "settings": {
+       "name": "c",
+       "psk": "AQ==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 2,
+      "settings": {
+       "name": "d",
+       "psk": "Ag==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "expect": {
+    "slot": null,
+    "shareCandidates": [
+     1,
+     4,
+     5
+    ]
+   }
+  }
+ ],
+ "squadWrites": [
+  {
+   "index": 1,
+   "name": "owls",
+   "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+   "expect": {
+    "admin": {
+     "setChannel": {
+      "index": 1,
+      "settings": {
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "name": "owls",
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      },
+      "role": 2
+     }
+    },
+    "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+   }
+  },
+  {
+   "index": 4,
+   "name": "foxes",
+   "keyBytes": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+   "expect": {
+    "admin": {
+     "setChannel": {
+      "index": 4,
+      "settings": {
+       "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+       "name": "foxes",
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      },
+      "role": 2
+     }
+    },
+    "adminB64": "igIzCAQSLRIgoKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8aBWZveGVzOgIIIBgC"
+   }
+  }
+ ]
+}

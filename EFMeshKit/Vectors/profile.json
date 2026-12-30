@@ -1,0 +1,5156 @@
+{
+ "schema": "efmesh-vectors/1",
+ "generatedBy": "spec/gen-vectors.mjs",
+ "source": "efmesh-setup@1ace26a",
+ "what": "planEfSetup(snapshot, options) -> writes, layout, kept, dropped, gateway",
+ "notes": "Bytes are standard base64. Enums are integers (protobuf numbers). Field names are protobuf lowerCamelCase. See spec/VECTORS.md.",
+ "profileTable": [
+  {
+   "id": "preset",
+   "section": "lora",
+   "values": {
+    "usePreset": true,
+    "modemPreset": 4,
+    "region": 1,
+    "hopLimit": 3,
+    "txEnabled": true,
+    "channelNum": 0
+   },
+   "where": "Radio Configuration → LoRa",
+   "what": "Preset: Medium Range - Fast. Region: United States. Max hops: 3. Frequency slot: 0.",
+   "why": "Same as 2026. Everyone at Forest is on it."
+  },
+  {
+   "id": "role",
+   "section": "device",
+   "values": {
+    "role": 0,
+    "rebroadcastMode": 0
+   },
+   "where": "Radio Configuration → Device",
+   "what": "Role: Client.",
+   "why": "Router and Repeater flood a crowded mesh."
+  },
+  {
+   "id": "position",
+   "section": "position",
+   "values": {
+    "positionBroadcastSecs": 3600,
+    "positionBroadcastSmartEnabled": true,
+    "broadcastSmartMinimumIntervalSecs": 300,
+    "broadcastSmartMinimumDistance": 200,
+    "gpsUpdateInterval": 30
+   },
+   "where": "Radio Configuration → Position",
+   "what": "Smart position: on. Minimum interval: 5 minutes. Minimum distance: 200 m (about 650 ft). Broadcast interval: 1 hour. GPS update: 30 seconds.",
+   "why": "Updates your squad when you move, and saves battery when you don't."
+  },
+  {
+   "id": "telemetry",
+   "section": "telemetry",
+   "values": {
+    "deviceTelemetryEnabled": true,
+    "deviceUpdateInterval": 3600
+   },
+   "where": "Module Configuration → Telemetry",
+   "what": "Device metrics: on, every 60 minutes.",
+   "why": "Battery and health for the network pages. Firmware 2.8 turns it off when you update."
+  },
+  {
+   "id": "neighbor",
+   "section": "neighborInfo",
+   "values": {
+    "enabled": true,
+    "updateInterval": 14400,
+    "transmitOverLora": false
+   },
+   "where": "Module Configuration → Neighbor Info",
+   "what": "On, every 4 hours. Transmit over LoRa: off.",
+   "why": "Shows which nodes hear which, without using airtime."
+  },
+  {
+   "id": "notify",
+   "section": "externalNotification",
+   "values": {
+    "enabled": false
+   },
+   "where": "Module Configuration → External Notification",
+   "what": "Off.",
+   "why": "Saves battery. Hundreds of nodes means hundreds of beeps."
+  },
+  {
+   "id": "display",
+   "section": "display",
+   "values": {
+    "units": 1,
+    "screenOnSecs": 30,
+    "autoScreenCarouselSecs": 0,
+    "wakeOnTapOrMotion": false
+   },
+   "where": "Radio Configuration → Display",
+   "what": "Units: Imperial. Screen on: 30 seconds. Carousel: off. Wake on tap or motion: off.",
+   "why": "Feet and miles, and a screen that sleeps to save battery."
+  },
+  {
+   "id": "sf",
+   "section": "storeForward",
+   "values": {
+    "enabled": false
+   },
+   "where": "Module Configuration → Store & Forward",
+   "what": "Off.",
+   "why": "It floods a festival mesh."
+  }
+ ],
+ "cases": [
+  {
+   "name": "green-node",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "factory-node-no-squad",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.24904d0",
+    "hwModel": 43,
+    "hasWifi": true,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 0,
+     "region": 0,
+     "hopLimit": 3,
+     "txEnabled": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {},
+    "telemetry": {
+     "deviceTelemetryEnabled": false
+    },
+    "mqtt": {},
+    "storeForward": {},
+    "network": {},
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAESNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAISEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": [
+     "no-squad"
+    ]
+   }
+  },
+  {
+   "name": "factory-node-new-squad",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.24904d0",
+    "hwModel": 43,
+    "hasWifi": true,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 0,
+     "region": 0,
+     "hopLimit": 3,
+     "txEnabled": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {},
+    "telemetry": {
+     "deviceTelemetryEnabled": false
+    },
+    "mqtt": {},
+    "storeForward": {},
+    "network": {},
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {
+    "squad": {
+     "name": "owls",
+     "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+    }
+   },
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "factory-node-optout",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.24904d0",
+    "hwModel": 43,
+    "hasWifi": true,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 0,
+     "region": 0,
+     "hopLimit": 3,
+     "txEnabled": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {},
+    "telemetry": {
+     "deviceTelemetryEnabled": false
+    },
+    "mqtt": {},
+    "storeForward": {},
+    "network": {},
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {
+    "sharing": false
+   },
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igIJEgUSAQE6ABgB"
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI3CAESMRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0OgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIUCAISDhIBWxoHV2VhdGhlcjoAGAI="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true
+        }
+       }
+      },
+      "adminB64": "kgIMMgoIARAEOAFAA0gB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {}
+       }
+      },
+      "adminB64": "mgICCgA="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "off"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": false,
+    "findingsAfter": [
+     "no-squad"
+    ]
+   }
+  },
+  {
+   "name": "placeholder-replaced-by-new-squad",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "chgme-squad",
+       "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {
+    "squad": {
+     "name": "foxes",
+     "keyBytes": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8="
+    }
+   },
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+         "name": "foxes",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIzCAESLRIgoKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8aBWZveGVzOgIIIBgC"
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "foxes",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [
+     "chgme-squad (the sample squad)"
+    ],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "placeholder-no-squad",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "chgme-squad",
+       "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAESNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAISEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3
+       }
+      },
+      "adminB64": "igICCAM="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [
+     "chgme-squad (the sample squad)"
+    ],
+    "gateway": true,
+    "findingsAfter": [
+     "no-squad"
+    ]
+   }
+  },
+  {
+   "name": "keeps-own-squad-moves-it-up",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "joined-squad-keeps-old-as-other",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {
+    "squad": {
+     "name": "foxes",
+     "keyBytes": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8="
+    }
+   },
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+         "name": "foxes",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIzCAESLRIgoKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8aBWZveGVzOgIIIBgC"
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 4,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAQSLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "foxes",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your other private channel",
+      "position": "exact"
+     }
+    ],
+    "kept": [
+     "owls"
+    ],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": [
+     "ef-copy-4"
+    ]
+   }
+  },
+  {
+   "name": "same-squad-joined-again",
+   "note": "no duplicate",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {
+    "squad": {
+     "name": "owls",
+     "keyBytes": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+    }
+   },
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "other-public-kept-position-off",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 2,
+      "settings": {
+       "name": "LongFast",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 4,
+        "settings": {
+         "psk": "AQ==",
+         "name": "LongFast",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIVCAQSDxIBARoITG9uZ0Zhc3Q6ABgC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     },
+     {
+      "name": "LongFast",
+      "label": "Other public channel",
+      "position": "off"
+     }
+    ],
+    "kept": [
+     "LongFast"
+    ],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "duplicate-public-dropped",
+   "note": "a second Weather / forest-chat is not 'other'",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 4
+       }
+      },
+      "adminB64": "igICCAQ="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 5
+       }
+      },
+      "adminB64": "igICCAU="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "full-8-slots-some-dropped",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "a",
+       "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "b",
+       "psk": "QEFCQ0RFRkdISUpLTE1OTw==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 2,
+      "settings": {
+       "name": "c",
+       "psk": "EBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 2,
+      "settings": {
+       "name": "d",
+       "psk": "MDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk8=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 2,
+      "settings": {
+       "name": "e",
+       "psk": "UFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm8=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 2,
+      "settings": {
+       "name": "f",
+       "psk": "cHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo8=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 4,
+        "settings": {
+         "psk": "oKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8=",
+         "name": "a",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIvCAQSKRIgoKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr8aAWE6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 5,
+        "settings": {
+         "psk": "QEFCQ0RFRkdISUpLTE1OTw==",
+         "name": "b",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIdCAUSFxIQQEFCQ0RFRkdISUpLTE1OTxoBYjoAGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 6,
+        "settings": {
+         "psk": "EBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8=",
+         "name": "c",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igItCAYSJxIgEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8aAWM6ABgC"
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 7,
+        "settings": {
+         "psk": "MDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk8=",
+         "name": "d",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igItCAcSJxIgMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk8aAWQ6ABgC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     },
+     {
+      "name": "a",
+      "label": "Your other private channel",
+      "position": "exact"
+     },
+     {
+      "name": "b",
+      "label": "Your other private channel",
+      "position": "off"
+     },
+     {
+      "name": "c",
+      "label": "Your other private channel",
+      "position": "off"
+     },
+     {
+      "name": "d",
+      "label": "Your other private channel",
+      "position": "off"
+     }
+    ],
+    "kept": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "dropped": [
+     "e",
+     "f"
+    ],
+    "gateway": true,
+    "findingsAfter": [
+     "squad-prec-5",
+     "squad-prec-6",
+     "squad-prec-7",
+     "ef-copy-4"
+    ]
+   }
+  },
+  {
+   "name": "wifi-gateway-proxy-off",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 134,
+    "hasWifi": true,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": true,
+     "wifiSsid": "camp-gw"
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAISNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAMSEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF"
+        }
+       }
+      },
+      "adminB64": "mgI5CjcIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VG"
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": true,
+    "findingsAfter": []
+   }
+  },
+  {
+   "name": "everything-wrong",
+   "snapshot": {
+    "firmwareVersion": "2.6.4",
+    "hwModel": 9,
+    "lora": {
+     "usePreset": false,
+     "modemPreset": 0,
+     "region": 0
+    },
+    "device": {
+     "role": 2
+    },
+    "telemetry": {},
+    "mqtt": {},
+    "storeForward": {
+     "enabled": true
+    },
+    "network": {},
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "Primary",
+       "psk": "AQ==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": true,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "chgme-squad",
+       "psk": "gr0KuFkTIM9Lp2hj5qlw41jNe9Trl3cJPzSVWlUkwMU=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igILEgcSAQEoAToAGAE="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "uplinkEnabled": true,
+         "moduleSettings": {
+          "positionPrecision": 19
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI7CAESNRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0KAE6AggTGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "uplinkEnabled": true,
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIWCAISEBIBWxoHV2VhdGhlcigBOgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3
+       }
+      },
+      "adminB64": "igICCAM="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true,
+         "configOkToMqtt": true
+        }
+       }
+      },
+      "adminB64": "kgIPMg0IARAEOAFAA0gByAYB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "enabled": true,
+         "address": "mqtt.efmesh.com",
+         "username": "efgw",
+         "password": "EF-TEST-NOT-REAL",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF",
+         "proxyToClientEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgI7CjkIARIPbXF0dC5lZm1lc2guY29tGgRlZmd3IhBFRi1URVNULU5PVC1SRUFMKAE4AUIGbXNoL0VGSAE="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "about 90 m"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [
+     "chgme-squad (the sample squad)"
+    ],
+    "gateway": true,
+    "findingsAfter": [
+     "fw-old",
+     "no-squad"
+    ]
+   }
+  },
+  {
+   "name": "optout-with-squad",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "AQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {
+    "sharing": false
+   },
+   "expect": {
+    "writes": [
+     {
+      "admin": {
+       "setChannel": {
+        "settings": {
+         "psk": "AQ==",
+         "moduleSettings": {}
+        },
+        "role": 1
+       }
+      },
+      "adminB64": "igIJEgUSAQE6ABgB"
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 1,
+        "settings": {
+         "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+         "name": "owls",
+         "moduleSettings": {
+          "positionPrecision": 32
+         }
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIyCAESLBIgAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAaBG93bHM6AgggGAI="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 2,
+        "settings": {
+         "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+         "name": "forest-chat",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igI3CAISMRIgoU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkkaC2ZvcmVzdC1jaGF0OgAYAg=="
+     },
+     {
+      "admin": {
+       "setChannel": {
+        "index": 3,
+        "settings": {
+         "psk": "Ww==",
+         "name": "Weather",
+         "moduleSettings": {}
+        },
+        "role": 2
+       }
+      },
+      "adminB64": "igIUCAMSDhIBWxoHV2VhdGhlcjoAGAI="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "lora": {
+         "usePreset": true,
+         "modemPreset": 4,
+         "region": 1,
+         "hopLimit": 3,
+         "txEnabled": true
+        }
+       }
+      },
+      "adminB64": "kgIMMgoIARAEOAFAA0gB"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "device": {}
+       }
+      },
+      "adminB64": "kgICCgA="
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "position": {
+         "positionBroadcastSecs": 3600,
+         "positionBroadcastSmartEnabled": true,
+         "gpsUpdateInterval": 30,
+         "broadcastSmartMinimumDistance": 200,
+         "broadcastSmartMinimumIntervalSecs": 300
+        }
+       }
+      },
+      "adminB64": "kgIPEg0IkBwQASgeUMgBWKwC"
+     },
+     {
+      "admin": {
+       "setConfig": {
+        "display": {
+         "screenOnSecs": 30,
+         "units": 1
+        }
+       }
+      },
+      "adminB64": "kgIGKgQIHjAB"
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "telemetry": {
+         "deviceUpdateInterval": 3600,
+         "deviceTelemetryEnabled": true
+        }
+       }
+      },
+      "adminB64": "mgIHMgUIkBxwAQ=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "neighborInfo": {
+         "enabled": true,
+         "updateInterval": 14400
+        }
+       }
+      },
+      "adminB64": "mgIHUgUIARDAcA=="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "externalNotification": {}
+       }
+      },
+      "adminB64": "mgICGgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "storeForward": {}
+       }
+      },
+      "adminB64": "mgICIgA="
+     },
+     {
+      "admin": {
+       "setModuleConfig": {
+        "mqtt": {
+         "address": "mqtt.efmesh.com",
+         "encryptionEnabled": true,
+         "tlsEnabled": true,
+         "root": "msh/EF"
+        }
+       }
+      },
+      "adminB64": "mgIfCh0SD21xdHQuZWZtZXNoLmNvbSgBOAFCBm1zaC9FRg=="
+     }
+    ],
+    "layout": [
+     {
+      "name": "",
+      "label": "Public channel (everyone at Forest)",
+      "position": "off"
+     },
+     {
+      "name": "owls",
+      "label": "Your squad",
+      "position": "exact"
+     },
+     {
+      "name": "forest-chat",
+      "label": "forest-chat (public chat)",
+      "position": "off"
+     },
+     {
+      "name": "Weather",
+      "label": "Weather alerts",
+      "position": "off"
+     }
+    ],
+    "kept": [],
+    "dropped": [],
+    "gateway": false,
+    "findingsAfter": []
+   }
+  }
+ ]
+}

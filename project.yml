@@ -1,0 +1,97 @@
+# XcodeGen spec: `xcodegen generate` writes EFMesh.xcodeproj (not committed; this file is the source of truth).
+# Simulator builds only so far: no team, no signing. See BUILD.md.
+name: EFMesh
+options:
+  bundleIdPrefix: com.efmesh
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    # Bundle ID and app name are the owner's decision (PRODUCT.md): placeholders until then.
+    EFM_BUNDLE_ID: com.efmesh.app
+    # The shared EF MQTT gateway login is never in source. A release build passes it from outside the
+    # repo (xcodebuild ... EFM_MQTT_PASSWORD=...); empty here = the test placeholder.
+    EFM_MQTT_PASSWORD: ""
+    # Phone uplink ("Share network health through my phone", MQTT client proxy). Owner decision: on, opt-out.
+    # A store build that wants "Data Not Collected" builds with UPLINK_AVAILABLE=NO, which removes the
+    # feature and its toggle (same switch as Android's -Pefmesh.uplink=false).
+    UPLINK_AVAILABLE: "YES"
+    OTHER_SWIFT_FLAGS: "$(inherited) -DUPLINK_$(UPLINK_AVAILABLE)"
+packages:
+  EFMeshKit:
+    path: EFMeshKit
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    from: 6.0.0
+targets:
+  EFMesh:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: ["Info.plist"]
+      - path: Resources/Assets.xcassets
+      - path: LICENSE
+        buildPhase: resources
+      # Privacy manifest (App Store requires it: UserDefaults is a required-reason API, CA92.1).
+      - path: Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    # The offline venue map: copied from efmesh-app map/package at build time (never vendored here, so it
+    # can't go stale), like the Android app's syncMapPackage task. See scripts/sync-map.sh.
+    postCompileScripts:
+      - name: Sync map package
+        basedOnDependencyAnalysis: false
+        script: |
+          sh "$SRCROOT/scripts/sync-map.sh" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/MapPackage"
+      # The name suggestions shared with Android (efmesh-app spec/), read at build time. See scripts/sync-tables.sh.
+      - name: Sync shared tables
+        basedOnDependencyAnalysis: false
+        script: |
+          sh "$SRCROOT/scripts/sync-tables.sh" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/SharedTables"
+    # Without the phone uplink nothing is collected: swap in the manifest that says so.
+    postBuildScripts:
+      - name: Privacy manifest for builds without the uplink
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$UPLINK_AVAILABLE" = "NO" ]; then
+            cp "$SRCROOT/Resources/PrivacyInfo-NoUplink.xcprivacy" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/PrivacyInfo.xcprivacy"
+          fi
+    dependencies:
+      - package: EFMeshKit
+        product: EFMeshKit
+      - package: EFMeshKit
+        product: MeshtasticProtos
+      - package: MapLibre
+        product: MapLibre
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: EF Mesh
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [bluetooth-central]
+        NSBluetoothAlwaysUsageDescription: Bluetooth lets your phone talk to your radio.
+        NSLocationWhenInUseUsageDescription: Your location puts you on the festival map, and your radio shares it with your squad if it has no GPS of its own.
+        NSCameraUsageDescription: The camera scans your friend's squad QR code.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.efmesh.squad
+            CFBundleURLSchemes: [efmesh]
+        EFMQTTPassword: $(EFM_MQTT_PASSWORD)
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(EFM_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: "NO"
+        INFOPLIST_KEY_UILaunchStoryboardName: ""
+        # The map sync phase reads ../efmesh-app/map/package (or $EFMESH_MAP_DIR).
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
