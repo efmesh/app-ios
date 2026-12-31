@@ -446,7 +446,9 @@ public actor RadioSession {
                 markDelivery(d.requestID, state, failure: why)
             }
         case .positionApp:
-            if let pos = try? Position(serializedBytes: d.payload), pos.hasLatitudeI {
+            if var pos = try? Position(serializedBytes: d.payload), pos.hasLatitudeI {
+                // A position without its own time gets the time it arrived, so its age is known (busy levels, spec/BUSY.md).
+                if pos.time == 0, p.hasRxTime { pos.time = p.rxTime }
                 state.nodes[from]?.position = pos
             }
         case .nodeinfoApp:

@@ -201,6 +201,10 @@ struct DebugScreen: View {
         case "radio": RadioSheet()
         case "place": PlaceCard(place: Place.all.first { $0.kind == "stage" } ?? Place(name: "Tripolee", kind: "stage", coordinate: .init(latitude: 43.51952, longitude: -86.36842), note: nil))
             .onAppear { app.location.pretend(Demo.me, heading: 20) }
+        // "How busy are the stages?" (spec/BUSY.md) with Android's screenshot crowd (busyNodes): the sheet over the map, a stage's card.
+        case "busy": MainTabs().onAppear { app.tab = .map }
+        case "busyplace": PlaceCard(place: Place.all.first { $0.name == "Tripolee" } ?? Place(name: "Tripolee", kind: "stage", coordinate: .init(latitude: 43.51952, longitude: -86.36842), note: nil))
+            .onAppear { app.location.pretend(Demo.me, heading: 20) }
         case "friend": FriendCard(num: Demo.friends[1].0)
         case "search": PlaceSearch { _ in }.onAppear { app.location.pretend(Demo.me) }
         case "nearestnofix": NeedLocationCard(debugStatus: .notDetermined, onShowAll: {})

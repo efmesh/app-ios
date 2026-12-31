@@ -70,6 +70,20 @@ public enum EF {
         return !d.isEmpty && d.allSatisfy { $0.arch == "nrf52" }
     }
 
+    // Meshtastic's well-known default key, expanded (firmware defaultpsk). Firmware that stores the expanded
+    // 16-byte form instead of the 1-byte index AQ== (the EF build does) is still on the public default key.
+    // Index n (1..10) = this key with the last byte + (n - 1). Port of efmesh-setup checker.js.
+    private static let defaultPSK: [UInt8] = [0xd4, 0xf1, 0xbb, 0x3a, 0x20, 0x29, 0x07, 0x59, 0xf0, 0xbc, 0xff, 0xab, 0xcf, 0x4e, 0x69, 0x01]
+    private static func expandedIndex(_ psk: Data) -> Int {
+        let b = [UInt8](psk)
+        guard b.count == 16, b.prefix(15).elementsEqual(defaultPSK.prefix(15)), (1...10).contains(b[15]) else { return 0 }
+        return Int(b[15])
+    }
+    /** A public key: none, a 1-byte default index, or an expanded default-family key. */
+    public static func isPublicKey(_ psk: Data) -> Bool { psk.count <= 1 || expandedIndex(psk) > 0 }
+    /** Exactly the default primary key: AQ== or its expanded form. */
+    public static func isDefaultKey(_ psk: Data) -> Bool { (psk.count == 1 && psk.first == 1) || expandedIndex(psk) == 1 }
+
     public static func classify(_ ch: Channel) -> ChannelKind {
         let psk = ch.settings.psk
         let name = ch.settings.name
@@ -80,8 +94,8 @@ public enum EF {
         }
         // By key, not name: the forest-chat and sample-squad keys are printed on public QRs.
         if B64.encode(psk) == forestChatKeyB64 { return .forestChat }
-        if name == "Weather" && psk.count <= 1 { return .weather }
-        if psk.count <= 1 { return .publicOther }
+        if name == "Weather" && isPublicKey(psk) { return .weather }
+        if isPublicKey(psk) { return .publicOther }
         if B64.encode(psk) == Squad.placeholderKeyB64 { return .squadPlaceholder }
         return .squad
     }
@@ -115,7 +129,7 @@ public enum EF {
         let primOK: Bool = {
             guard let p = prim else { return false }
             let psk = p.c.settings.psk
-            return ["", "MediumFast"].contains(p.c.settings.name) && psk.count == 1 && psk.first == 1
+            return ["", "MediumFast"].contains(p.c.settings.name) && isDefaultKey(psk)
         }()
         if !primOK { F(.red, "primary", "Channel 0 must be the default: blank name (or exactly \"MediumFast\") with key AQ==. \"Primary\" as a name won't connect.", "channel0") }
 

@@ -103,9 +103,9 @@ struct AdvancedView: View {
                 }
             }
             Section {
-                Toggle("Sharing with EF Mesh", isOn: Binding(get: { app.sharing }, set: { v in app.sharing = v; Task { _ = await radio.setSharing(v) } }))
+                Toggle(AppWords.shareTitle, isOn: Binding(get: { app.sharing }, set: { v in app.sharing = v; Task { _ = await radio.setSharing(v) } }))
             } header: { Text("Sharing") } footer: {
-                Text("Network health (battery, signal, rough area) goes to EF Mesh over MQTT. \(AppWords.neverSent) \(AppWords.forestPublic) Off also turns forest-chat's rough position off, as the setup page does. Also in Squad > Who can see where I am.")
+                Text("\(AppWords.shareWhat) It goes to EF Mesh over MQTT. Off also turns forest-chat's rough position off, as the setup page does. Also in Squad > Who can see where I am.")
             }
             // Forest-chat on its own and the phone uplink's switch, moved here from Who can see where I am (Lead decision
             // after UX-4, Android 108ad5a).
@@ -177,7 +177,10 @@ struct SourceAndLicence: View {
     @Environment(\.palette) var p
     var sourceURL: URL? { EFLinks.sourcePublished ? URL(string: EFLinks.source) : nil }
     var licence: String {
-        Bundle.main.url(forResource: "LICENSE", withExtension: nil).flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+        // The notice (copyright, third-party parts), then the plain GPL text.
+        ["NOTICE", "LICENSE"].map { name in
+            Bundle.main.url(forResource: name, withExtension: nil).flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+        }.joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)
     }
     var body: some View {
         ScrollView {

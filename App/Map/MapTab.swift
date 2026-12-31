@@ -26,6 +26,8 @@ struct MapTab: View {
     @State private var panel: MeetPanel?
     /// The squad strip folds into "Squad (3)" at large text; tapping that opens it (as on Android).
     @State private var stripOpen = DebugLaunch.screen == "squadstrip"
+    /// "How busy are the stages?" (spec/BUSY.md): EFM_SCREEN=busy opens it for screenshots.
+    @State private var showBusy = DebugLaunch.screen == "busy"
     /// The real text size (the controls over the map are capped at xxLarge, this isn't).
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Android folds the strip at font scale 1.3 and up: about xxxLarge here.
@@ -35,7 +37,14 @@ struct MapTab: View {
     /// the full pill shows only when something is wrong (UX-4 W4-3, Android RadioDot). The demo keeps its pill.
     var radioDot: Bool { AppWords.showsRadioDot(demo: radio.isDemo, ready: radio.status == .ready) }
     /// A card (place, friend, meeting point, your dot, no location) is open: the round buttons step aside (UX-4 W4-3).
-    var cardOpen: Bool { place != nil || member != nil || panel != nil || pendingNearest != nil }
+    var cardOpen: Bool { place != nil || member != nil || panel != nil || pendingNearest != nil || showBusy }
+
+    /// The levels as labels on the map while the sheet is open (worked out on the phone; app.now refreshes them).
+    var busyLabels: [BusyLabel] {
+        guard showBusy else { return [] }
+        return BusyLabels.of(BusyView.of(MapPackage.busyAreas, nodes: busyNodes(radio, now: app.now),
+                                         connected: radio.isConnected || radio.isDemo, now: app.now), night: app.isNight)
+    }
 
     /// The squad's name; nil = no squad, so no Meet here.
     var squadName: String? { app.squadIndex == nil ? nil : radio.squadChannel?.settings.name }
@@ -93,7 +102,7 @@ struct MapTab: View {
                      focus: focus, focusToken: focusToken, fitAll: fitAll, fitToken: fitToken,
                      // The Meet sheets leave the map usable: one sheet at a time, so close that one first.
                      onMember: { n in afterPanel { member = n } }, onPlace: { pl in afterPanel { place = pl } },
-                     meetPins: pins, meetSummary: mapSummary,
+                     meetPins: pins, busyLabels: busyLabels, meetSummary: mapSummary,
                      onLongPress: squadName == nil ? nil : { askMeetHere($0) },
                      onTapMeet: { if app.activeMeet != nil { panel = .meet } },
                      onTapYou: { panel = .you })
@@ -197,6 +206,16 @@ struct MapTab: View {
             })
             .presentationDetents([.height(380), .large]).modifier(DebugTextSize()).environment(\.palette, p)
         }
+        .sheet(isPresented: $showBusy) {
+            BusySheet { st in
+                showBusy = false
+                let pl = Place.all.first { $0.name == PlaceNames.clean(st.name) && ($0.kind == "stage" || $0.kind == "stage_small") }
+                    ?? Place(name: st.name, kind: st.kind, coordinate: CLLocationCoordinate2D(latitude: st.labelLat, longitude: st.labelLon), note: nil)
+                focus = pl.coordinate; focusToken += 1
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { place = pl }
+            }
+            .presentationDetents([.medium, .large]).modifier(DebugTextSize()).environment(\.palette, p)
+        }
         .sheet(item: $panel) { pn in
             Group {
                 switch pn {
@@ -286,7 +305,7 @@ struct MapTab: View {
 
     /// The squad strip: shown with friends in the squad and no card open (PARITY-REVIEW X3, Android Map.kt).
     var showStrip: Bool {
-        !radio.squadMembers.isEmpty && place == nil && member == nil && panel == nil && pendingNearest == nil && !showSearch
+        !radio.squadMembers.isEmpty && place == nil && member == nil && panel == nil && pendingNearest == nil && !showSearch && !showBusy
     }
 
     /// Tap a chip: centre on that friend (when they have a spot) and open their card.
@@ -363,6 +382,19 @@ struct MapTab: View {
                 }
                 .accessibilityLabel("Nearest \(t.0.lowercased())")
             }
+            // Not a Nearest kind: the stages' busy levels, worked out on the phone (spec/BUSY.md).
+            Button {
+                showBusy = true
+                if let st = MapPackage.busyAreas?.stages, !st.isEmpty {
+                    fitAll = st.map { CLLocationCoordinate2D(latitude: $0.labelLat, longitude: $0.labelLon) }; fitToken += 1
+                }
+            } label: {
+                Text(BusyWords.button).font(.subheadline.weight(.bold)).lineLimit(1).fixedSize()
+                    .padding(.horizontal, 10).frame(minHeight: 44)
+                    .foregroundStyle(p.accent)
+                    .background(p.card, in: Capsule())
+            }
+            .accessibilityLabel(BusyWords.buttonSpoken)
             Spacer(minLength: 0)
         }
         }
@@ -451,6 +483,7 @@ struct PlaceCard: View {
                 CloseButton { dismiss() }
             }
             Text(place.kindWords).font(.title3).foregroundStyle(p.secondary)
+            BusyPlaceLine(place: place)
             if let l = location.location {
                 let d = l.distance(from: CLLocation(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude))
                 let bearing = l.bearing(to: place.coordinate)

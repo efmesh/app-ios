@@ -33,6 +33,8 @@ struct VenueMap: UIViewRepresentable {
     let onPlace: (Place) -> Void
     /// "Meet here": the squad's meeting point (or the one waiting on the confirm sheet), drawn as a pin.
     var meetPins: [MeetPin] = []
+    /// "How busy?": each stage's level under it while the sheet is open (BusyUI.swift); empty otherwise.
+    var busyLabels: [BusyLabel] = []
     /// What VoiceOver hears for the whole map: year, you, the squad, the meeting point (Kit AppWords.mapSummary).
     var meetSummary: String? = nil
     /// Long-press anywhere (Meet here), tap the pin, tap your own dot. Nil = not offered.
@@ -106,6 +108,8 @@ struct VenueMap: UIViewRepresentable {
         private var lastMembers: [MapMember] = []
         private var lastHidden: Set<String>?
         private var lastPins: [MeetPin]?
+        private var lastBusy: [BusyLabel]?
+        static let busySource = "busy", busyLayer = "busy-level"
         static let meetSource = "meet", meetLayer = "meet-pin", meetImage = "efm-meet-pin"
 
         init(_ p: VenueMap) { parent = p; focusToken = p.focusToken; fitToken = p.fitToken }
@@ -118,8 +122,9 @@ struct VenueMap: UIViewRepresentable {
                 l.textRadialOffset = NSExpression(forConstantValue: 1.6)
                 l.textJustification = NSExpression(forConstantValue: "auto")
             }
+            addBusyLayer(style)
             addMeetLayer(style)
-            lastYou = nil; lastMembers = []; lastHidden = nil; lastPins = nil
+            lastYou = nil; lastMembers = []; lastHidden = nil; lastPins = nil; lastBusy = nil
             refresh(force: true)
         }
 
@@ -138,6 +143,10 @@ struct VenueMap: UIViewRepresentable {
                 if let pend = parent.meetPins.first, pend.label.hasSuffix("?"), lastPins?.first != pend { nudge(to: pend) }
                 lastPins = parent.meetPins
                 set(style, Self.meetSource, meetGeoJSON())
+            }
+            if force || lastBusy != parent.busyLabels {
+                lastBusy = parent.busyLabels
+                set(style, Self.busySource, BusyLabels.geoJSON(parent.busyLabels))
             }
             if force || lastHidden != parent.hiddenChips {
                 lastHidden = parent.hiddenChips
@@ -180,6 +189,23 @@ struct VenueMap: UIViewRepresentable {
                 #"{"type":"Feature","properties":{"num":\#(m.num),"name":\#(esc(m.name)),"initial":\#(esc(m.initial)),"color":\#(SquadColors.index(m.num)),"age_text":\#(esc(m.ageText)),"stale":\#(m.stale)},"geometry":{"type":"Point","coordinates":[\#(m.coordinate.longitude),\#(m.coordinate.latitude)]}}"#
             }
             return #"{"type":"FeatureCollection","features":[\#(feats.joined(separator: ","))]}"#
+        }
+
+        /// The app's busy-label layer (Android addBusyLayer): the level word in its colour, under the stage's own label.
+        private func addBusyLayer(_ style: MLNStyle) {
+            let src = MLNShapeSource(identifier: Self.busySource, shape: nil, options: nil)
+            style.addSource(src)
+            let l = MLNSymbolStyleLayer(identifier: Self.busyLayer, source: src)
+            l.text = NSExpression(forKeyPath: "label")
+            if let font = (style.layer(withIdentifier: "squad-label") as? MLNSymbolStyleLayer)?.textFontNames { l.textFontNames = font }
+            l.textFontSize = NSExpression(forConstantValue: 16)
+            l.textAnchor = NSExpression(forConstantValue: "top")
+            l.textOffset = NSExpression(forConstantValue: NSValue(cgVector: CGVector(dx: 0, dy: 1.8)))
+            l.textAllowsOverlap = NSExpression(forConstantValue: true)
+            l.textColor = NSExpression(format: "CAST(color, 'UIColor')")
+            l.textHaloColor = NSExpression(forConstantValue: night ? UIColor(red: 0.04, green: 0.05, blue: 0.05, alpha: 1) : UIColor.white)
+            l.textHaloWidth = NSExpression(forConstantValue: 2.5)
+            style.addLayer(l)
         }
 
         /// The app's own meeting-point layer on top of the package's style (the package has no meet layer): a pin image

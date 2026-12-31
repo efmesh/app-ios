@@ -49,6 +49,7 @@ ux4WhoCanSeeTests()
 ux4MapTests()
 ux4NameTests()
 ux4MinorsTests()
+busyTests()
 vectorTests(arg("--vectors") ?? defaultVectorDir)
 if let sim = arg("--sim") {
     let hp = sim.split(separator: ",").compactMap { hostPort(String($0)) }

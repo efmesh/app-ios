@@ -33,7 +33,7 @@ final class AppModel: ObservableObject {
     @Published var pendingLink: String?
     @AppStorage("onboarded") var onboarded = false
     @AppStorage("themeMode") var themeModeRaw = ThemeMode.auto.rawValue
-    /// Sharing with EF Mesh (opt-out, owner: "On, opt-out").
+    /// Share with EF Mesh (opt-out, owner: "On, opt-out").
     @AppStorage("sharing") var sharing = true
     /// Phone uplink (MQTT client proxy, "Share network health through my phone"). Owner: on, opt-out.
     @AppStorage("phoneUplink") var phoneUplink = true

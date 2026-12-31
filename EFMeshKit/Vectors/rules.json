@@ -1,7 +1,7 @@
 {
  "schema": "efmesh-vectors/1",
  "generatedBy": "spec/gen-vectors.mjs",
- "source": "efmesh-setup@1ace26a",
+ "source": "efmesh-setup@4a5747f",
  "what": "classifyChannel, version rules, wifiSet/noWifi, constants",
  "notes": "Bytes are standard base64. Enums are integers (protobuf numbers). Field names are protobuf lowerCamelCase. See spec/VECTORS.md.",
  "constants": {
@@ -239,6 +239,86 @@
     "settings": {
      "name": "owls",
      "psk": "QEFCQ0RFRkdISUpLTE1OTw==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "squad"
+  },
+  {
+   "channel": {
+    "index": 0,
+    "role": 1,
+    "settings": {
+     "name": "",
+     "psk": "1PG7OiApB1nwvP+rz05pAQ==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "primary"
+  },
+  {
+   "channel": {
+    "index": 4,
+    "role": 2,
+    "settings": {
+     "name": "LongFast",
+     "psk": "1PG7OiApB1nwvP+rz05pAQ==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "public-other"
+  },
+  {
+   "channel": {
+    "index": 4,
+    "role": 2,
+    "settings": {
+     "name": "x",
+     "psk": "1PG7OiApB1nwvP+rz05pAg==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "public-other"
+  },
+  {
+   "channel": {
+    "index": 3,
+    "role": 2,
+    "settings": {
+     "name": "Weather",
+     "psk": "1PG7OiApB1nwvP+rz05pAQ==",
+     "uplinkEnabled": false,
+     "downlinkEnabled": false,
+     "moduleSettings": {
+      "positionPrecision": 0
+     }
+    }
+   },
+   "expect": "weather"
+  },
+  {
+   "channel": {
+    "index": 6,
+    "role": 2,
+    "settings": {
+     "name": "near-miss",
+     "psk": "1PG7OiApB1nwvP+rz05pCw==",
      "uplinkEnabled": false,
      "downlinkEnabled": false,
      "moduleSettings": {

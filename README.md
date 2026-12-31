@@ -80,6 +80,6 @@ The shared EF gateway login is never in this repository. A release build passes 
 
 ## Licence
 
-GPL-3.0-or-later. Copyright (C) 2026 EF Mesh contributors. See [LICENSE](LICENSE). The Meshtastic
+GPL-3.0-or-later ([LICENSE](LICENSE), plain GPL text; attributions in [NOTICE](NOTICE)). Copyright (C) 2026 EF Mesh contributors. The Meshtastic
 protobufs are GPL-3.0. Map data © OpenStreetMap contributors (ODbL); fonts Noto Sans (SIL OFL 1.1).
 Not made by or affiliated with Electric Forest or Meshtastic.

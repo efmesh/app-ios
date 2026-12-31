@@ -36,7 +36,7 @@ enum PlainWords {
         case id == "no-squad": return "No squad yet. Start one or join your friends'."
         case id == "role": return "Your radio is set to repeat everything, which floods the crowd. Normal mode is better."
         case id == "sf": return "Message storage is on. It floods the festival network."
-        case id == "telemetry": return "EF Mesh volunteers use battery and signal reports to find dead zones. \(AppWords.neverSent) Set up turns this on; you can turn it off in Squad > Who can see where I am."
+        case id == "telemetry": return "Battery reports help EF Mesh find dead zones; the server counts them and throws the numbers away. \(AppWords.neverSent) Set up turns this on; you can turn it off in Squad > Who can see where I am."
         case id == "mqtt-consent": return "Sharing network health with EF Mesh is off."
         case id == "mqtt-proxy": return "Your radio sends those reports through your phone while the app is connected (a little phone data). Set up turns this on."
         case id == "mqtt-proxy-wifi": return "Your radio is on Wi-Fi but set to share through your phone."
@@ -58,8 +58,8 @@ enum PlainWords {
     /// forest-chat, the rest), no slot numbers; the restart last (UX F08, F09, N15, Y5).
     static func changes(_ plan: EFSetupPlan, sharing: Bool) -> [String] {
         var out = [sharing
-            ? "Battery, signal and your rough area (about 300 ft) to EF Mesh volunteers: on. \(AppWords.neverSent) \(AppWords.forestPublic) Change it in Squad > Who can see where I am."
-            : "Battery and signal reports to EF Mesh: off."]
+            ? "\(AppWords.shareTitle): on. Your rough area (about 90 x 65 m) and battery reports; the server throws the battery numbers away. \(AppWords.neverSent) \(AppWords.forestPublic) Change it in Squad > Who can see where I am."
+            : "\(AppWords.shareTitle): off."]
         func line(_ row: LayoutRow) -> String {
             switch true {
             case row.label == "Your squad": return "Your squad \(row.name): messages and your exact spot."

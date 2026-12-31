@@ -25,7 +25,7 @@ layers:ready:12 squadtab:ready:7 whocansee:ready:7 whocansee:-:3:whocansee-norad
 friend:ready:6 search:-:4 nearestnofix:-:3 nearestdenied:-:3 sayhi:ready:9 efcheck:ready:6:efcheck-ready map:tryout:12:demo-map chat:tryout:10:demo-chat
 meetask:ready:9 meetcard:ready:10 you:ready:9 meetchat:ready:9 notdelivered:ready:12 notifyask:ready:7 notifyaskforgood:ready:7
 advanced-wifi:ready:7 whyfailed:ready:12 bcaststates:ready:17 whyfocus:ready:12 whyfine:ready:12
-whocansee-off:ready:12 advanced-sharing:ready:6 advanced-off:ready:12 maplost:ready:12"
+whocansee-off:ready:12 advanced-sharing:ready:6 advanced-off:ready:12 maplost:ready:12 busy:ready:12 busyplace:ready:12"
 
 for theme in day night; do
   if [ $theme = night ]; then xcrun simctl ui "$D" appearance dark; else xcrun simctl ui "$D" appearance light; fi

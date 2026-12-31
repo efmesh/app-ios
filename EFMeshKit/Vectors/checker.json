@@ -1,7 +1,7 @@
 {
  "schema": "efmesh-vectors/1",
  "generatedBy": "spec/gen-vectors.mjs",
- "source": "efmesh-setup@1ace26a",
+ "source": "efmesh-setup@4a5747f",
  "what": "check(snapshot, options) -> findings",
  "notes": "Bytes are standard base64. Enums are integers (protobuf numbers). Field names are protobuf lowerCamelCase. See spec/VECTORS.md.",
  "findingIds": [
@@ -3431,6 +3431,303 @@
        "name": "",
        "psk": "Ag==",
        "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "findings": [
+     {
+      "sev": "red",
+      "id": "primary",
+      "text": "Channel 0 must be the default: blank name (or exactly \"MediumFast\") with key AQ==. \"Primary\" as a name won't connect.",
+      "fix": "channel0"
+     }
+    ]
+   }
+  },
+  {
+   "name": "primary-key-expanded-default",
+   "note": "the expanded 16-byte default key is the default primary key: no finding",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "1PG7OiApB1nwvP+rz05pAQ==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 1,
+      "role": 2,
+      "settings": {
+       "name": "owls",
+       "psk": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=",
+       "uplinkEnabled": false,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 32
+       }
+      }
+     },
+     {
+      "index": 2,
+      "role": 2,
+      "settings": {
+       "name": "forest-chat",
+       "psk": "oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 19
+       }
+      }
+     },
+     {
+      "index": 3,
+      "role": 2,
+      "settings": {
+       "name": "Weather",
+       "psk": "Ww==",
+       "uplinkEnabled": true,
+       "downlinkEnabled": false,
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 4,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 5,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 6,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     },
+     {
+      "index": 7,
+      "role": 0,
+      "settings": {
+       "name": "",
+       "psk": "",
+       "moduleSettings": {
+        "positionPrecision": 0
+       }
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expect": {
+    "findings": []
+   }
+  },
+  {
+   "name": "primary-key-expanded-index2",
+   "note": "expanded form of index 2 (Ag==): public, but not the default primary key",
+   "snapshot": {
+    "firmwareVersion": "2.8.4.ef27-cf1f92e",
+    "hwModel": 128,
+    "hasWifi": false,
+    "lora": {
+     "usePreset": true,
+     "modemPreset": 4,
+     "region": 1,
+     "hopLimit": 3,
+     "txEnabled": true,
+     "configOkToMqtt": true
+    },
+    "device": {
+     "role": 0
+    },
+    "position": {
+     "positionBroadcastSecs": 3600,
+     "positionBroadcastSmartEnabled": true
+    },
+    "telemetry": {
+     "deviceTelemetryEnabled": true,
+     "deviceUpdateInterval": 3600
+    },
+    "mqtt": {
+     "enabled": true,
+     "proxyToClientEnabled": true,
+     "address": "mqtt.efmesh.com",
+     "root": "msh/EF",
+     "tlsEnabled": true,
+     "encryptionEnabled": true
+    },
+    "storeForward": {
+     "enabled": false
+    },
+    "network": {
+     "wifiEnabled": false,
+     "wifiSsid": ""
+    },
+    "channels": [
+     {
+      "index": 0,
+      "role": 1,
+      "settings": {
+       "name": "",
+       "psk": "1PG7OiApB1nwvP+rz05pAg==",
+       "uplinkEnabled": true,
        "downlinkEnabled": false,
        "moduleSettings": {
         "positionPrecision": 0

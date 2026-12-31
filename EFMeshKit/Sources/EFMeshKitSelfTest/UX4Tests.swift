@@ -28,7 +28,7 @@ func ux4PrivacyTests() {
     section("UX-4: privacy wording (exact, everywhere)")
     eq(AppWords.neverSent, "Never your squad messages or direct messages.", "the Lead's exact sentence")
     eq(AppWords.forestPublic, "Forest-chat is public, so it goes too.", "forest-chat is public")
-    eq(AppWords.uplinkWhat, "Your phone passes these on for your radio while the app is connected, using a little phone data: battery and signal reports and your rough area (about 300 ft). Never your squad messages or direct messages. Forest-chat is public, so it goes too.",
+    eq(AppWords.uplinkWhat, "Your phone passes these on for your radio while the app is connected, using a little phone data: your rough area (about 90 x 65 m) and battery reports. Never your squad messages or direct messages. Forest-chat is public, so it goes too.",
        "phone-sharing row: Android's words, no \"over Wi-Fi\"")
     eq(AppWords.uplinkWhat.lowercased().contains("wi-fi"), false, "no Wi-Fi in the phone row")
 }
@@ -46,9 +46,15 @@ func ux4StatusTests() {
 /// Who can see where I am: the squad's three choices plus one sharing switch; the rest in Advanced.
 func ux4WhoCanSeeTests() {
     section("UX-4: Who can see where I am (three choices + one switch)")
-    eq(AppWords.sharingTitle, "Share my rough area and battery reports", "the one switch (Android SHARING_TITLE)")
-    eq(AppWords.sharingWhat, "On: EF Mesh volunteers get battery and signal reports and your rough area (about 300 ft), and everyone at Forest sees your rough area. Never your squad messages or direct messages. Forest-chat is public, so it goes too. Your radio restarts once to save this.",
-       "what it covers, with the privacy sentence (Android SHARING_WHAT)")
+    eq(AppWords.sharingTitle, "Share with EF Mesh", "the one switch, named as on the website and setup page (Android SHARING_TITLE)")
+    eq(AppWords.shareTitle, AppWords.sharingTitle, "Advanced uses the same name")
+    eq(AppWords.sharingWhat, "Mesh-health data: your rough area (about 90 x 65 m, 300 x 215 ft) and battery reports, which the server throws away without storing the numbers. No messages, no exact location: never your squad messages or direct messages, and forest-chat text is counted, never kept. Everyone at Forest also sees your rough area on forest-chat. Your radio restarts once to save this.",
+       "what it covers, true to the uplink and ingest (Android SHARING_WHAT)")
+    eq(AppWords.welcomeWhatLeaves, "Messages and your location go out through your radio. Mesh-health data for EF Mesh can use a little phone data; no messages, no exact location, and you can turn it off.",
+       "welcome line (Android WELCOME_WHAT_LEAVES)")
+    for w in [AppWords.sharingWhat, AppWords.welcomeWhatLeaves, AppWords.uplinkWhat] {
+        eq(w.lowercased().contains("volunteers"), false, "no \"volunteers get battery reports\" claim")
+    }
     eq(AppWords.privacyMore, "More choices in Help > Advanced", "link to Advanced (Android PRIVACY_MORE)")
 }
 

@@ -7,15 +7,23 @@ public enum AppWords {
     public static let neverSent = "Never your squad messages or direct messages."
     /// The honest other half: forest-chat is public, so the reports carry it too.
     public static let forestPublic = "Forest-chat is public, so it goes too."
+    /// The radio's sharing switch, named as on the website and the setup page (Android PlainWords.SHARE_TITLE).
+    public static let shareTitle = "Share with EF Mesh"
+    /// What that switch shares, true to the code: public-channel packets with OK to MQTT; efmesh-ingest keeps the
+    /// latest rough area (19 bits, about 90 x 65 m at Forest), counts telemetry and text without storing them
+    /// (Android PlainWords.SHARE_WHAT).
+    public static let shareWhat = "Mesh-health data: your rough area (about 90 x 65 m, 300 x 215 ft) and battery reports, which the server throws away without storing the numbers. "
+        + "No messages, no exact location: never your squad messages or direct messages, and forest-chat text is counted, never kept."
+    /// The welcome screen's "what leaves" line (Android WELCOME_WHAT_LEAVES).
+    public static let welcomeWhatLeaves = "Messages and your location go out through your radio. Mesh-health data for EF Mesh can use a little phone data; no messages, no exact location, and you can turn it off."
     /// The phone uplink row (Android UPLINK_WHAT): no "over Wi-Fi" (most radios have none).
-    public static let uplinkWhat = "Your phone passes these on for your radio while the app is connected, using a little phone data: battery and signal reports and your rough area (about 300 ft). "
+    public static let uplinkWhat = "Your phone passes these on for your radio while the app is connected, using a little phone data: your rough area (about 90 x 65 m) and battery reports. "
         + neverSent + " " + forestPublic
 
     /// Who can see where I am: the squad's three choices plus this one switch (Lead decision after UX-4, Android
     /// SHARING_TITLE / SHARING_WHAT / PRIVACY_MORE); forest-chat alone and the phone uplink are in Advanced.
-    public static let sharingTitle = "Share my rough area and battery reports"
-    public static let sharingWhat = "On: EF Mesh volunteers get battery and signal reports and your rough area (about 300 ft), and everyone at Forest sees your rough area. "
-        + neverSent + " " + forestPublic + " Your radio restarts once to save this."
+    public static let sharingTitle = shareTitle
+    public static let sharingWhat = shareWhat + " Everyone at Forest also sees your rough area on forest-chat. Your radio restarts once to save this."
     public static let privacyMore = "More choices in Help > Advanced"
 
     /// The composer counter: from 150 bytes (50 left; Lead decision), "Too long" past the 200-byte limit.

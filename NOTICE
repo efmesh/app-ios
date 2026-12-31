@@ -1,0 +1,15 @@
+EF Mesh iPhone app
+Copyright (C) 2026 EF Mesh contributors.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version (SPDX: GPL-3.0-or-later). The full licence text is
+in LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+Third-party parts keep their own licences:
+- The Meshtastic protobuf definitions (EFMeshKit/Sources/MeshtasticProtos) are generated from
+  meshtastic/protobufs, GPL-3.0.

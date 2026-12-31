@@ -377,7 +377,7 @@ final class RadioController: ObservableObject {
         catch { lastError = Self.saveFailed(error, "Not saved"); return false }
     }
 
-    /// Battery and signal reports to EF Mesh, exactly as efmesh-setup sets them for this choice: off also
+    /// Share with EF Mesh (rough area and battery reports), exactly as efmesh-setup sets them for this choice: off also
     /// turns forest-chat's rough position off (Profile.sharingWrites; Lead decision after UX review 2).
     func setSharing(_ on: Bool) async -> Bool {
         guard let session, state.configComplete else { return false }

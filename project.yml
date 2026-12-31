@@ -38,6 +38,8 @@ targets:
       - path: Resources/Assets.xcassets
       - path: LICENSE
         buildPhase: resources
+      - path: NOTICE
+        buildPhase: resources
       # Privacy manifest (App Store requires it: UserDefaults is a required-reason API, CA92.1).
       - path: Resources/PrivacyInfo.xcprivacy
         buildPhase: resources

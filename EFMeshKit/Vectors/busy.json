@@ -1,0 +1,3477 @@
+{
+ "schema": "efmesh-vectors/1",
+ "source": "efmesh-app spec/busy.mjs",
+ "what": "On-phone stage busy estimate (spec/BUSY.md): estimate(busy, nodes, nowMs) -> {anyHeard, stages:[{id, level}]}; marginM(precisionBits, lat, rule). Node: heardMs = last packet of any kind, positionMs = when its position arrived.",
+ "tolerance": "marginM within 0.01 m",
+ "busy": {
+  "format": 1,
+  "year": 2026,
+  "placeholder": true,
+  "stagesFrom": 2026,
+  "rule": {
+   "heardWithinMin": 35,
+   "positionWithinMin": 60,
+   "minRadios": 5,
+   "exactMarginM": 15,
+   "coarsestPrecisionBits": 19
+  },
+  "stages": [
+   {
+    "id": "t-square",
+    "name": "Square Stage",
+    "kind": "stage",
+    "label": [
+     -86.37,
+     43.52
+    ],
+    "area": [
+     [
+      -86.3706194,
+      43.5195508
+     ],
+     [
+      -86.3693806,
+      43.5195508
+     ],
+     [
+      -86.3693806,
+      43.5204492
+     ],
+     [
+      -86.3706194,
+      43.5204492
+     ],
+     [
+      -86.3706194,
+      43.5195508
+     ]
+    ],
+    "normalAt": 10,
+    "busyAt": 25,
+    "packedAt": 50
+   },
+   {
+    "id": "t-little",
+    "name": "Little Stage",
+    "kind": "stage_small",
+    "label": [
+     -86.3683895,
+     43.52
+    ],
+    "area": [
+     [
+      -86.367894,
+      43.52
+     ],
+     [
+      -86.3679109,
+      43.520093
+     ],
+     [
+      -86.3679604,
+      43.5201797
+     ],
+     [
+      -86.3680391,
+      43.5202541
+     ],
+     [
+      -86.3681418,
+      43.5203112
+     ],
+     [
+      -86.3682613,
+      43.5203471
+     ],
+     [
+      -86.3683895,
+      43.5203593
+     ],
+     [
+      -86.3685178,
+      43.5203471
+     ],
+     [
+      -86.3686373,
+      43.5203112
+     ],
+     [
+      -86.3687399,
+      43.5202541
+     ],
+     [
+      -86.3688187,
+      43.5201797
+     ],
+     [
+      -86.3688682,
+      43.520093
+     ],
+     [
+      -86.3688851,
+      43.52
+     ],
+     [
+      -86.3688682,
+      43.519907
+     ],
+     [
+      -86.3688187,
+      43.5198203
+     ],
+     [
+      -86.3687399,
+      43.5197459
+     ],
+     [
+      -86.3686373,
+      43.5196888
+     ],
+     [
+      -86.3685178,
+      43.5196529
+     ],
+     [
+      -86.3683895,
+      43.5196407
+     ],
+     [
+      -86.3682613,
+      43.5196529
+     ],
+     [
+      -86.3681418,
+      43.5196888
+     ],
+     [
+      -86.3680391,
+      43.5197459
+     ],
+     [
+      -86.3679604,
+      43.5198203
+     ],
+     [
+      -86.3679109,
+      43.519907
+     ],
+     [
+      -86.367894,
+      43.52
+     ]
+    ],
+    "normalAt": 6,
+    "busyAt": 12,
+    "packedAt": 20
+   }
+  ]
+ },
+ "margins": [
+  {
+   "precisionBits": 0,
+   "lat": 43.52,
+   "marginM": 15
+  },
+  {
+   "precisionBits": 13,
+   "lat": 43.52,
+   "marginM": null
+  },
+  {
+   "precisionBits": 16,
+   "lat": 43.52,
+   "marginM": null
+  },
+  {
+   "precisionBits": 17,
+   "lat": 43.52,
+   "marginM": null
+  },
+  {
+   "precisionBits": 18,
+   "lat": 43.52,
+   "marginM": null
+  },
+  {
+   "precisionBits": 19,
+   "lat": 43.52,
+   "marginM": 56.32286129906366
+  },
+  {
+   "precisionBits": 20,
+   "lat": 43.52,
+   "marginM": 28.16143064953183
+  },
+  {
+   "precisionBits": 24,
+   "lat": 43.52,
+   "marginM": 15
+  },
+  {
+   "precisionBits": 31,
+   "lat": 43.52,
+   "marginM": 15
+  },
+  {
+   "precisionBits": 32,
+   "lat": 43.52,
+   "marginM": 15
+  }
+ ],
+ "cases": [
+  {
+   "name": "nothing heard",
+   "nowMs": 1782000000000,
+   "nodes": [],
+   "expect": {
+    "anyHeard": false,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "4 radios: under the floor reads few",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435457,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435458,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435459,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435460,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "5 radios: quiet",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435461,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435462,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435463,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435464,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435465,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "9 radios: still quiet",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435466,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435467,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435468,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435469,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435470,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435471,
+     "lat": 43.5196407,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435472,
+     "lat": 43.5196407,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435473,
+     "lat": 43.5196407,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435474,
+     "lat": 43.5196407,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "10 radios: normal",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435475,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435476,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435477,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435478,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435479,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435480,
+     "lat": 43.5196407,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435481,
+     "lat": 43.5196407,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435482,
+     "lat": 43.5196407,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435483,
+     "lat": 43.5196407,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435484,
+     "lat": 43.5197305,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "normal"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "24 radios: normal",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435485,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435486,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435487,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435488,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435489,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435490,
+     "lat": 43.5196407,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435491,
+     "lat": 43.5196407,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435492,
+     "lat": 43.5196407,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435493,
+     "lat": 43.5196407,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435494,
+     "lat": 43.5197305,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435495,
+     "lat": 43.5197305,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435496,
+     "lat": 43.5197305,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435497,
+     "lat": 43.5197305,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435498,
+     "lat": 43.5197305,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435499,
+     "lat": 43.5197305,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435500,
+     "lat": 43.5197305,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435501,
+     "lat": 43.5197305,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435502,
+     "lat": 43.5197305,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435503,
+     "lat": 43.5198203,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435504,
+     "lat": 43.5198203,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435505,
+     "lat": 43.5198203,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435506,
+     "lat": 43.5198203,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435507,
+     "lat": 43.5198203,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435508,
+     "lat": 43.5198203,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "normal"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "25 radios: busy",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435509,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435510,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435511,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435512,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435513,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435514,
+     "lat": 43.5196407,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435515,
+     "lat": 43.5196407,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435516,
+     "lat": 43.5196407,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435517,
+     "lat": 43.5196407,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435518,
+     "lat": 43.5197305,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435519,
+     "lat": 43.5197305,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435520,
+     "lat": 43.5197305,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435521,
+     "lat": 43.5197305,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435522,
+     "lat": 43.5197305,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435523,
+     "lat": 43.5197305,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435524,
+     "lat": 43.5197305,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435525,
+     "lat": 43.5197305,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435526,
+     "lat": 43.5197305,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435527,
+     "lat": 43.5198203,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435528,
+     "lat": 43.5198203,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435529,
+     "lat": 43.5198203,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435530,
+     "lat": 43.5198203,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435531,
+     "lat": 43.5198203,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435532,
+     "lat": 43.5198203,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435533,
+     "lat": 43.5198203,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "busy"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "49 radios: busy",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435534,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435535,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435536,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435537,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435538,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435539,
+     "lat": 43.5196407,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435540,
+     "lat": 43.5196407,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435541,
+     "lat": 43.5196407,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435542,
+     "lat": 43.5196407,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435543,
+     "lat": 43.5197305,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435544,
+     "lat": 43.5197305,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435545,
+     "lat": 43.5197305,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435546,
+     "lat": 43.5197305,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435547,
+     "lat": 43.5197305,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435548,
+     "lat": 43.5197305,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435549,
+     "lat": 43.5197305,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435550,
+     "lat": 43.5197305,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435551,
+     "lat": 43.5197305,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435552,
+     "lat": 43.5198203,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435553,
+     "lat": 43.5198203,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435554,
+     "lat": 43.5198203,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435555,
+     "lat": 43.5198203,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435556,
+     "lat": 43.5198203,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435557,
+     "lat": 43.5198203,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435558,
+     "lat": 43.5198203,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435559,
+     "lat": 43.5198203,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435560,
+     "lat": 43.5198203,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435561,
+     "lat": 43.5199102,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435562,
+     "lat": 43.5199102,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435563,
+     "lat": 43.5199102,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435564,
+     "lat": 43.5199102,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435565,
+     "lat": 43.5199102,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435566,
+     "lat": 43.5199102,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435567,
+     "lat": 43.5199102,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435568,
+     "lat": 43.5199102,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435569,
+     "lat": 43.5199102,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435570,
+     "lat": 43.52,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435571,
+     "lat": 43.52,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435572,
+     "lat": 43.52,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435573,
+     "lat": 43.52,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435574,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435575,
+     "lat": 43.52,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435576,
+     "lat": 43.52,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435577,
+     "lat": 43.52,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435578,
+     "lat": 43.52,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435579,
+     "lat": 43.5200898,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435580,
+     "lat": 43.5200898,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435581,
+     "lat": 43.5200898,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435582,
+     "lat": 43.5200898,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "busy"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "50 radios: packed",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435583,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435584,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435585,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435586,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435587,
+     "lat": 43.5196407,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435588,
+     "lat": 43.5196407,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435589,
+     "lat": 43.5196407,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435590,
+     "lat": 43.5196407,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435591,
+     "lat": 43.5196407,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435592,
+     "lat": 43.5197305,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435593,
+     "lat": 43.5197305,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435594,
+     "lat": 43.5197305,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435595,
+     "lat": 43.5197305,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435596,
+     "lat": 43.5197305,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435597,
+     "lat": 43.5197305,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435598,
+     "lat": 43.5197305,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435599,
+     "lat": 43.5197305,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435600,
+     "lat": 43.5197305,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435601,
+     "lat": 43.5198203,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435602,
+     "lat": 43.5198203,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435603,
+     "lat": 43.5198203,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435604,
+     "lat": 43.5198203,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435605,
+     "lat": 43.5198203,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435606,
+     "lat": 43.5198203,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435607,
+     "lat": 43.5198203,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435608,
+     "lat": 43.5198203,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435609,
+     "lat": 43.5198203,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435610,
+     "lat": 43.5199102,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435611,
+     "lat": 43.5199102,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435612,
+     "lat": 43.5199102,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435613,
+     "lat": 43.5199102,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435614,
+     "lat": 43.5199102,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435615,
+     "lat": 43.5199102,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435616,
+     "lat": 43.5199102,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435617,
+     "lat": 43.5199102,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435618,
+     "lat": 43.5199102,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435619,
+     "lat": 43.52,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435620,
+     "lat": 43.52,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435621,
+     "lat": 43.52,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435622,
+     "lat": 43.52,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435623,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435624,
+     "lat": 43.52,
+     "lon": -86.3698761,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435625,
+     "lat": 43.52,
+     "lon": -86.3697522,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435626,
+     "lat": 43.52,
+     "lon": -86.3696284,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435627,
+     "lat": 43.52,
+     "lon": -86.3695045,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435628,
+     "lat": 43.5200898,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435629,
+     "lat": 43.5200898,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435630,
+     "lat": 43.5200898,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435631,
+     "lat": 43.5200898,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435632,
+     "lat": 43.5200898,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "packed"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard exactly 35 min ago still counts",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435633,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435634,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435635,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435636,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435637,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781997900000,
+     "positionMs": 1781997900000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard 35 min + 1 ms ago does not",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435638,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435639,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435640,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435641,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435642,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781997899999,
+     "positionMs": 1781997899999,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "never heard (no time) does not count",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435643,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435644,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435645,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435646,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435647,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": null,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard just now (telemetry), position exactly 60 min old counts",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435648,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435649,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435650,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435651,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435652,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999970000,
+     "positionMs": 1781996400000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard just now, position 60 min + 1 ms old does not",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435653,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435654,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435655,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435656,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435657,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999970000,
+     "positionMs": 1781996399999,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "position of unknown age does not count",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435658,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435659,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435660,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435661,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435662,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": null,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard time a bit ahead of the phone's clock counts",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435663,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435664,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435665,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435666,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435667,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1782000120000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "routers, repeaters and base stations are not people",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435668,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435669,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435670,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435671,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435672,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 2
+    },
+    {
+     "num": 268435673,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 3
+    },
+    {
+     "num": 268435674,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 4
+    },
+    {
+     "num": 268435675,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 11
+    },
+    {
+     "num": 268435676,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 12
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "client mute, tracker and other people roles count",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435677,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435678,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435679,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 1
+    },
+    {
+     "num": 268435680,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 5
+    },
+    {
+     "num": 268435681,
+     "lat": 43.5200449,
+     "lon": -86.3699381,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 7
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "no position or 0,0 does not count",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435682,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435683,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435684,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435685,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435686,
+     "lat": null,
+     "lon": null,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435687,
+     "lat": 0,
+     "lon": 0,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "exact position 10 m outside the edge counts (margin 15 m)",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435688,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435689,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435690,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435691,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435692,
+     "lat": 43.52,
+     "lon": -86.3692567,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "exact position 20 m outside the edge does not",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435693,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435694,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435695,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435696,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435697,
+     "lat": 43.52,
+     "lon": -86.3691328,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "precision 0 (unknown) is treated as exact",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435698,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435699,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435700,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435701,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435702,
+     "lat": 43.52,
+     "lon": -86.3692567,
+     "precisionBits": 0,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435703,
+     "lat": 43.52,
+     "lon": -86.3709291,
+     "precisionBits": 0,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forest-chat coarse (19 bits) 50 m outside counts",
+   "note": "19-bit cell at lat 43.52: about 91 x 66 m, margin about 56 m",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435704,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435705,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435706,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435707,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435708,
+     "lat": 43.5208983,
+     "lon": -86.37,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forest-chat coarse (19 bits) 60 m outside does not",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435709,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435710,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435711,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435712,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435713,
+     "lat": 43.5209881,
+     "lon": -86.37,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "coarser than forest-chat (18 bits) is too rough to place",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435714,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435715,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435716,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435717,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435718,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 18,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "finer than forest-chat (24 bits) keeps the exact margin",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435719,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435720,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435721,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435722,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435723,
+     "lat": 43.52,
+     "lon": -86.3692567,
+     "precisionBits": 24,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "between two stages: counted once, at the nearer",
+   "note": "15 m from the square, 25 m from the circle: the square gets them",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435724,
+     "lat": 43.5196407,
+     "lon": -86.3704955,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435725,
+     "lat": 43.5196407,
+     "lon": -86.3703716,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435726,
+     "lat": 43.5196407,
+     "lon": -86.3702478,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435727,
+     "lat": 43.5196407,
+     "lon": -86.3701239,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435728,
+     "lat": 43.52,
+     "lon": -86.3691948,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435729,
+     "lat": 43.52,
+     "lon": -86.3691948,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435730,
+     "lat": 43.52,
+     "lon": -86.3691948,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435731,
+     "lat": 43.52,
+     "lon": -86.3691948,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435732,
+     "lat": 43.52,
+     "lon": -86.3691948,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435733,
+     "lat": 43.52,
+     "lon": -86.3685134,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435734,
+     "lat": 43.52,
+     "lon": -86.3684515,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435735,
+     "lat": 43.52,
+     "lon": -86.3683895,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435736,
+     "lat": 43.52,
+     "lon": -86.3683276,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "quiet"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "little stage levels",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435737,
+     "lat": 43.5199102,
+     "lon": -86.3685134,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435738,
+     "lat": 43.5199102,
+     "lon": -86.3684391,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435739,
+     "lat": 43.5199102,
+     "lon": -86.3683648,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435740,
+     "lat": 43.5199102,
+     "lon": -86.3682904,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435741,
+     "lat": 43.52,
+     "lon": -86.3685134,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435742,
+     "lat": 43.52,
+     "lon": -86.3684391,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435743,
+     "lat": 43.52,
+     "lon": -86.3683648,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435744,
+     "lat": 43.52,
+     "lon": -86.3682904,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435745,
+     "lat": 43.5200898,
+     "lon": -86.3685134,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435746,
+     "lat": 43.5200898,
+     "lon": -86.3684391,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435747,
+     "lat": 43.5200898,
+     "lon": -86.3683648,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435748,
+     "lat": 43.5200898,
+     "lon": -86.3682904,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "busy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard but nowhere near a stage: anyHeard only",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435749,
+     "lat": 43.5244916,
+     "lon": -86.3638059,
+     "precisionBits": 32,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    },
+    {
+     "num": 268435750,
+     "lat": 43.5226949,
+     "lon": -86.3749553,
+     "precisionBits": 19,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard only too-rough positions: anyHeard yet nowhere",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435751,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 12,
+     "heardMs": 1781999940000,
+     "positionMs": 1781999940000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": true,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  },
+  {
+   "name": "heard recently but only an old position: nothing heard",
+   "nowMs": 1782000000000,
+   "nodes": [
+    {
+     "num": 268435752,
+     "lat": 43.52,
+     "lon": -86.37,
+     "precisionBits": 32,
+     "heardMs": 1781999970000,
+     "positionMs": 1781992800000,
+     "role": 0
+    }
+   ],
+   "expect": {
+    "anyHeard": false,
+    "stages": [
+     {
+      "id": "t-square",
+      "level": "few"
+     },
+     {
+      "id": "t-little",
+      "level": "few"
+     }
+    ]
+   }
+  }
+ ]
+}

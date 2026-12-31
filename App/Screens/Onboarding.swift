@@ -13,7 +13,7 @@ struct WelcomeView: View {
             // What leaves the phone first, above the picture, so it is never cut off (UX review 3 NEW-12).
             Card {
                 StatusLine(kind: .info, text: "Turn your radio on and keep it close to your phone.")
-                StatusLine(kind: .info, text: "No account, no sign-in. Messages and your location go out through your radio. Battery reports to EF Mesh volunteers use a little phone data; you can turn them off.")
+                StatusLine(kind: .info, text: "No account, no sign-in. \(AppWords.welcomeWhatLeaves)")
             }
             Image(systemName: "dot.radiowaves.left.and.right")
                 .font(.system(size: 72, weight: .bold))
