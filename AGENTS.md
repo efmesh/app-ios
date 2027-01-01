@@ -21,7 +21,7 @@ The iPhone EF Mesh app: `EFMeshKit` (a Swift package: Meshtastic protobufs, BLE 
 ## Commands
 
 ```sh
-cd EFMeshKit && swift run EFMeshKitSelfTest     # verified 2026-12-30: "1553 passed, 0 failed" (Command Line Tools only)
+cd EFMeshKit && swift run EFMeshKitSelfTest     # verified 2027-01-01: "1594 passed, 0 failed" (Command Line Tools only)
 swift run EFMeshKitSelfTest --sim 127.0.0.1:4403,127.0.0.1:4404   # after ../efmesh-app/sim/up.sh; writes to the sim radios
 xcodegen generate                               # the app: needs Xcode 16+ and XcodeGen
 xcodebuild -project EFMesh.xcodeproj -scheme EFMesh -destination "generic/platform=iOS Simulator" \

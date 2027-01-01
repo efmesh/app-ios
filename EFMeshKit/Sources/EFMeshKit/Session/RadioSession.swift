@@ -83,6 +83,17 @@ public actor RadioSession {
     /// squad or forest-chat text: "no radio nearby repeated this"), as Android (core RadioSession ackTimeoutMs). A later
     /// ack still turns it "delivered" / "heard by another radio".
     public var deliveryTimeout: TimeInterval = 120
+    /// A DM to a radio whose code (public key) we don't have: ask for its NodeInfo first and wait this long for the code
+    /// (spec/PROTOCOL.md "The first direct message to a radio whose code we don't have", as Android keyWaitMs). Radios
+    /// refuse or drop a DM that isn't PKI-encrypted (2.7.15+ / 2.7.26+).
+    public var keyWait: TimeInterval = 10
+    /// At most one NodeInfo request per radio in this long; a DM inside it waits for the same answer.
+    public var keyRequestGap: TimeInterval = 60
+    /// Tests: the code swap's wait and request gap.
+    public func setKeyWait(_ wait: TimeInterval, requestGap: TimeInterval? = nil) {
+        keyWait = wait
+        if let requestGap { keyRequestGap = requestGap }
+    }
     /// Tests: the gaps after an answer; the fallbacks and retries default to the same values.
     public func setPacing(text: TimeInterval, position: TimeInterval, adminAckTimeout: TimeInterval? = nil, deliveryTimeout: TimeInterval? = nil,
                           textFallback: TimeInterval? = nil, textRetry: TimeInterval? = nil,
@@ -122,6 +133,11 @@ public actor RadioSession {
     private var paceAnswered: [UInt32: Date] = [:]
     /// Ids of texts that already are the one resend: refused again = not sent (a DM: not delivered), never a third try.
     private var resentTexts: Set<UInt32> = []
+    /// Ids of DM bubbles that already had their one code swap (NodeInfo request + wait): refused again = not delivered.
+    private var keySwapped: Set<UInt32> = []
+    /// When we last asked each radio for its NodeInfo, and when each radio's NodeInfo last came over the air.
+    private var keyAskedAt: [UInt32: Date] = [:]
+    private var nodeInfoAt: [UInt32: Date] = [:]
     /// Positions handed over, for the one resend after RATE_LIMIT_EXCEEDED (newest few only).
     private var sentPositions: [UInt32: (to: UInt32, channel: UInt32, q: Position, resend: Bool, fixGen: Int?)] = [:]
     /// Bumped by every phone fix handed over: an older one is never resent.
@@ -440,6 +456,8 @@ public actor RadioSession {
                 // Only our own radio (it heard a repeat, or gave up) or, for a DM, the addressee may answer for a text:
                 // packet ids are visible on the air, so anyone else's Routing reply could fake "delivered" (B16).
                 guard own || (m.isDirect && from == m.to) else { return }
+                // A DM refused for a missing code: swap codes (NodeInfo request) and send once more, once per bubble.
+                if m.isDirect, Self.missingCode(err), resendAfterKeySwap(at: i) { return }
                 // Broadcast: our radio heard another radio repeat it ("heard by another radio"), or gave up hearing none
                 // ("no radio nearby repeated this"). Direct: only the addressee's ack counts.
                 let (state, why) = Self.answered(direct: m.isDirect, fromAddressee: m.isDirect && from == m.to, error: err)
@@ -455,6 +473,7 @@ public actor RadioSession {
             // Our own name comes from our radio's config download, never from a packet over the air.
             guard from != state.myNodeNum else { return }
             if let u = try? User(serializedBytes: d.payload) { state.nodes[from]?.user = u }
+            if from != 0 { nodeInfoAt[from] = Date() }
         case .telemetryApp:
             if let t = try? Telemetry(serializedBytes: d.payload), case .deviceMetrics(let dm) = t.variant {
                 state.nodes[from]?.deviceMetrics = dm
@@ -496,10 +515,14 @@ public actor RadioSession {
         case .tooLarge: return "the message is too long"
         case .rateLimitExceeded: return "the radio was busy; send it again"
         // TROUBLESHOOT-AUDIT P7 (G10): direct message before the two radios swapped keys.
-        case .pkiUnknownPubkey, .pkiFailed: return "your radios haven't swapped codes yet. Wait a minute and send again, or use your squad chat"
+        // W10-DMKEY: pkiSendFailPublicKey is our own radio refusing to send without their key (2.7.26+, EF 2.8).
+        case .pkiUnknownPubkey, .pkiFailed, .pkiSendFailPublicKey: return "your radios haven't swapped codes yet. Wait a minute and send again, or use your squad chat"
         default: return "the radio couldn't send it"
         }
     }
+
+    /// A DM refused because one of the two radios lacks the other's code (public key).
+    public static func missingCode(_ e: Routing.Error) -> Bool { e == .pkiSendFailPublicKey || e == .pkiUnknownPubkey || e == .pkiFailed }
 
     /// The radio gave up waiting: on a broadcast that only means nobody repeated it.
     public static func gaveUp(_ e: Routing.Error) -> Bool { e == .maxRetransmit || e == .timeout }
@@ -641,6 +664,15 @@ public actor RadioSession {
         let msg = ChatMessage(packetID: p.id, from: me, to: to, channel: channel, text: text, date: Date(), outgoing: true, delivery: .sending)
         append(msg)
         emit(.message(msg))
+        // A DM to a radio whose code we don't have: ask for it first (still "sending…"), then send either way.
+        if to != Self.broadcast, !hasCode(to) {
+            keySwapped.insert(p.id)
+            if keySwapped.count > 64, let any = keySwapped.first(where: { $0 != p.id }) { keySwapped.remove(any) }
+            do { _ = try await swapCodes(to, channel: channel) } catch {
+                markFailed(p.id, nobodyRepeated: false, failure: "not connected to your radio")
+                throw error
+            }
+        }
         // Shown at once as "sending…"; handed to the radio in its slot (two quick Sends both go out, in order). It stays
         // "sending…" until the radio takes it (its QueueStatus or Routing answer naming the id), then "sent".
         do {
@@ -655,6 +687,63 @@ public actor RadioSession {
     }
 
     private func sendPacket(_ p: MeshPacket) async throws { try await sendToRadio { $0.packet = p } }
+
+    /// We have `num`'s code: a 32-byte public key in the node list.
+    public func hasCode(_ num: UInt32) -> Bool { state.nodes[num]?.user.publicKey.count == 32 }
+
+    /// Ask `to` for its NodeInfo on `channel` (our own User as payload, so it gets our code too) unless we asked it within
+    /// `keyRequestGap`, then wait up to `keyWait` for its code; `fresh`: for its answer to that request (it got our
+    /// code), even when we have its code already. True = it came.
+    private func swapCodes(_ to: UInt32, channel: UInt32, fresh: Bool = false) async throws -> Bool {
+        let now = Date()
+        var askedAt = now
+        if let last = keyAskedAt[to], now.timeIntervalSince(last) < keyRequestGap { askedAt = last } else {
+            keyAskedAt[to] = now
+            var me = radioOwner ?? state.myNodeNum.flatMap { state.nodes[$0]?.user } ?? User()
+            if me.id.isEmpty, let n = state.myNodeNum { me.id = String(format: "!%08x", n) }
+            var p = MeshPacket()
+            p.id = randomPacketID(); p.to = to; p.channel = channel; p.wantAck = false
+            var d = DataMessage(); d.portnum = .nodeinfoApp; d.wantResponse = true; d.payload = (try? me.serializedData()) ?? Data()
+            p.decoded = d
+            emit(.log(String(format: "asking !%08x for its code before a direct message", to)))
+            try await sendPacket(p)
+        }
+        let deadline = Date().addingTimeInterval(keyWait)
+        while Date() < deadline {
+            if hasCode(to), !fresh || (nodeInfoAt[to].map { $0 >= askedAt } ?? false) { return true }
+            try? await Task.sleep(nanoseconds: 20_000_000)
+        }
+        return false
+    }
+
+    /// DM messages[i] was refused for a missing code: if its bubble hasn't had its swap yet, swap codes and send the same
+    /// text once more under a new id the bubble takes over. False = it already had its swap (not delivered).
+    private func resendAfterKeySwap(at i: Int) -> Bool {
+        let m = messages[i]
+        if keySwapped.contains(m.packetID) { return false }
+        let id = randomPacketID()
+        keySwapped.insert(id)
+        if keySwapped.count > 64, let any = keySwapped.first(where: { $0 != id }) { keySwapped.remove(any) }
+        if resentTexts.remove(m.packetID) != nil { resentTexts.insert(id) } // the rate-limit resend stays used
+        messages[i].packetID = id
+        messages[i].delivery = .sending
+        messages[i].failure = nil
+        emit(.message(messages[i]))
+        emit(.log("a direct message needs the radios to swap codes first; asking, then sending it once more"))
+        var p = MeshPacket()
+        p.id = id; p.to = m.to; p.channel = m.channel; p.wantAck = true
+        var d = DataMessage(); d.portnum = .textMessageApp; d.payload = Data(m.text.utf8); p.decoded = d
+        let packet = p
+        Task { [weak self] in
+            guard let self else { return }
+            do {
+                _ = try await self.swapCodes(m.to, channel: m.channel, fresh: true)
+                _ = try await self.paced(.text, id: id) { try await self.sendPacket(packet) }
+                await self.handedOver(id)
+            } catch { await self.markFailed(id, nobodyRepeated: false, failure: "not connected to your radio") }
+        }
+        return true
+    }
 
     /// Text `id` went to the radio: with no QueueStatus or Routing answer within the pacing fallback (`textFallback`; old
     /// firmware may send no QueueStatus) it shows "sent" anyway (markDelivery never goes backwards); then the ack watch.
@@ -684,6 +773,7 @@ public actor RadioSession {
         let id = randomPacketID()
         resentTexts.insert(id)
         if resentTexts.count > 64, let any = resentTexts.first { resentTexts.remove(any) }
+        if keySwapped.remove(m.packetID) != nil { keySwapped.insert(id) } // the code swap stays used
         messages[i].packetID = id
         messages[i].delivery = .sending
         messages[i].failure = nil

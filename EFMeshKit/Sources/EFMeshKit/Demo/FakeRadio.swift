@@ -15,9 +15,12 @@ public final class FakeRadio: RadioTransport, @unchecked Sendable {
         public var position: RadioPosition?
         public var channel: UInt32
         public var minutesAgo: Double
-        public init(num: UInt32, longName: String, shortName: String, position: RadioPosition?, channel: UInt32, minutesAgo: Double) {
+        /// false: the radio has no code (public key) for this peer in its node list yet.
+        public var hasCode: Bool
+        public init(num: UInt32, longName: String, shortName: String, position: RadioPosition?, channel: UInt32, minutesAgo: Double,
+                    hasCode: Bool = true) {
             self.num = num; self.longName = longName; self.shortName = shortName; self.position = position
-            self.channel = channel; self.minutesAgo = minutesAgo
+            self.channel = channel; self.minutesAgo = minutesAgo; self.hasCode = hasCode
         }
     }
 
@@ -184,6 +187,7 @@ public final class FakeRadio: RadioTransport, @unchecked Sendable {
         emit { $0.nodeInfo = self.nodeInfo(self.myNum, self.owner, self.myPosition, lastHeard: Date(), channel: 0) }
         for p in peers {
             var u = User(); u.id = String(format: "!%08x", p.num); u.longName = p.longName; u.shortName = p.shortName
+            if p.hasCode { u.publicKey = Self.code(of: p.num) }
             let when = Date().addingTimeInterval(-p.minutesAgo * 60)
             emit { $0.nodeInfo = self.nodeInfo(p.num, u, p.position.map { Self.position($0, at: when) }, lastHeard: when, channel: p.channel) }
         }
@@ -232,6 +236,12 @@ public final class FakeRadio: RadioTransport, @unchecked Sendable {
             if textLimit > 0, let last = textTimes.last, Date().timeIntervalSince(last) < textLimit {
                 refuseRateLimited(p); return
             }
+            if p.to != RadioSession.broadcast, noCodeFor.contains(p.to) { // Router.cpp: "Unknown public key ... refuse legacy DM"
+                refusedNoCode += 1
+                queueStatus(p)
+                ack(p, error: .pkiSendFailPublicKey)
+                return
+            }
             textTimes.append(Date())
             sentTexts.append((p.channel, p.to, text))
             queueStatus(p, res: queueRes)
@@ -259,9 +269,28 @@ public final class FakeRadio: RadioTransport, @unchecked Sendable {
                 positions.append((p.to, p.channel, pos))
                 if p.to == myNum { myPosition = pos }
             }
+        case .nodeinfoApp:
+            queueStatus(p)
+            guard p.to != RadioSession.broadcast, p.to != myNum, d.wantResponse else { return }
+            nodeInfoRequests.append(p)
+            guard let wait = nodeInfoReplyDelay else { return }
+            DispatchQueue.global().asyncAfter(deadline: .now() + wait) {
+                self.noCodeFor.remove(p.to)
+                let peer = self.peers.first { $0.num == p.to }
+                var u = User(); u.id = String(format: "!%08x", p.to)
+                u.longName = peer?.longName ?? String(format: "Radio %04x", p.to & 0xffff); u.shortName = peer?.shortName ?? ""
+                u.publicKey = Self.code(of: p.to)
+                var m = MeshPacket(); m.id = randomPacketID(); m.from = p.to; m.to = self.myNum; m.channel = p.channel
+                var dd = DataMessage(); dd.portnum = .nodeinfoApp; dd.payload = (try? u.serializedData()) ?? Data(); dd.requestID = p.id
+                m.decoded = dd
+                self.emit { $0.packet = m }
+            }
         default: break
         }
     }
+
+    /// A node's code (public key) as the fake radio hands it out: 32 bytes derived from the node number.
+    public static func code(of num: UInt32) -> Data { Data((0..<32).map { UInt8(truncatingIfNeeded: num >> (UInt32($0 % 4) * 8)) }) }
 
     /// The firmware's nanopb buffers (module_config.options max_size, NUL included): a longer string fails the decode
     /// of the whole write ("string overflow", Routing error 8).
@@ -400,6 +429,16 @@ public final class FakeRadio: RadioTransport, @unchecked Sendable {
     /// true: an admin message carrying the wrong session passkey is refused (ADMIN_BAD_SESSION_KEY), as firmware does.
     public var checkPasskey = false
     public private(set) var rejectedForPasskey = 0
+
+    /// Radios this radio has no code for: a DM to one is refused with PKI_SEND_FAIL_PUBLIC_KEY (Router.cpp, 2.7.26+ and
+    /// EF 2.8: "refuse legacy DM"), nothing on air. Its NodeInfo reply (`nodeInfoReplyDelay`) takes it off.
+    public var noCodeFor: Set<UInt32> = []
+    /// Another radio answers a NodeInfo request (want_response) with its NodeInfo, code included, this much later; nil = never.
+    public var nodeInfoReplyDelay: TimeInterval? = 0.04
+    /// NodeInfo requests the phone sent to other radios, in order.
+    public private(set) var nodeInfoRequests: [MeshPacket] = []
+    /// DMs refused for a missing code.
+    public private(set) var refusedNoCode = 0
 
     /// Hand the phone any packet, as if the radio heard it over the air.
     public func pushPacket(_ p: MeshPacket) { emit { $0.packet = p } }
