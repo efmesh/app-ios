@@ -1,4 +1,5 @@
 import Foundation
+import EFMeshKit
 
 /// A friendly name offered on first run ("Sunny Owl") as a one-tap "Use Sunny Owl" chip next to an empty
 /// field, never saved unless picked (UX review 3 NEW-1; was prefilled after UX review 2 N12). Never the name

@@ -229,7 +229,7 @@ struct VenueMap: UIViewRepresentable {
             // the edge (SHOTS-IOS-REVIEW leftover: it ran off the right edge); text to the pin's left before its right.
             l.textVariableAnchor = NSExpression(forConstantValue: ["top", "bottom", "right", "left"])
             l.textRadialOffset = NSExpression(forConstantValue: 0.8)
-            l.textMaximumWidth = NSExpression(forConstantValue: 8)
+            l.maximumTextWidth = NSExpression(forConstantValue: 8)
             l.textJustification = NSExpression(forConstantValue: "auto")
             l.textAllowsOverlap = NSExpression(forConstantValue: false)
             l.textOptional = NSExpression(forConstantValue: true)

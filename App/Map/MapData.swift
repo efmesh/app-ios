@@ -100,10 +100,17 @@ struct Place: Identifiable, Hashable {
     static func search(_ q: String, near: CLLocation? = nil) -> [Place] {
         let t = q.trimmingCharacters(in: .whitespaces)
         if t.isEmpty { return near == nil ? all.sorted { $0.name < $1.name } : byDistance(all, near!) }
-        let tiered = all.compactMap { p in PlaceSearch.tier(name: p.name, kind: p.kindWords, query: t).map { (p, $0) } }
-        guard let near else { return tiered.sorted { $0.1 != $1.1 ? $0.1 < $1.1 : $0.0.name < $1.0.name }.map { $0.0 } }
+        // EFMeshKit.PlaceSearch: the app's search screen is also called PlaceSearch.
+        let tiered: [(Place, Int)] = all.compactMap { (p: Place) -> (Place, Int)? in
+            guard let tier = EFMeshKit.PlaceSearch.tier(name: p.name, kind: p.kindWords, query: t) else { return nil }
+            return (p, tier)
+        }
+        guard let near else {
+            return tiered.sorted { (a: (Place, Int), b: (Place, Int)) -> Bool in a.1 != b.1 ? a.1 < b.1 : a.0.name < b.0.name }.map { $0.0 }
+        }
         func d(_ p: Place) -> Double { near.distance(from: CLLocation(latitude: p.coordinate.latitude, longitude: p.coordinate.longitude)) }
-        return tiered.map { ($0.0, $0.1, d($0.0)) }.sorted { $0.1 != $1.1 ? $0.1 < $1.1 : $0.2 < $1.2 }.map { $0.0 }
+        let withDistance: [(Place, Int, Double)] = tiered.map { (x: (Place, Int)) -> (Place, Int, Double) in (x.0, x.1, d(x.0)) }
+        return withDistance.sorted { (a: (Place, Int, Double), b: (Place, Int, Double)) -> Bool in a.1 != b.1 ? a.1 < b.1 : a.2 < b.2 }.map { $0.0 }
     }
 
     private static func byDistance(_ ps: [Place], _ near: CLLocation) -> [Place] {
