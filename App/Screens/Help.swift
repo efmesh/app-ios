@@ -165,11 +165,11 @@ struct AdvancedView: View {
     var rawJSON: String { radio.state.settingsJSON() }
 }
 
-/// The one place for the source repository link. Placeholder until the owner OKs publishing:
-/// while `sourcePublished` is false it is shown as "coming soon", not as a link.
+/// The one place for the source repository link (public since 2026-12-30).
+/// While `sourcePublished` is false it is shown as "coming soon", not as a link.
 enum EFLinks {
     static let source = "https://github.com/efmesh/app-ios"
-    static let sourcePublished = false
+    static let sourcePublished = true
 }
 
 /// Advanced > Source code and licence (store rule 3).

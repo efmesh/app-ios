@@ -1,7 +1,7 @@
 {
  "schema": "efmesh-vectors/1",
  "generatedBy": "spec/gen-vectors.mjs",
- "source": "efmesh-setup@4a5747f",
+ "source": "efmesh-setup@eb30a9b",
  "what": "check(snapshot, options) -> findings",
  "notes": "Bytes are standard base64. Enums are integers (protobuf numbers). Field names are protobuf lowerCamelCase. See spec/VECTORS.md.",
  "findingIds": [
