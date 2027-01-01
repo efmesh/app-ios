@@ -48,6 +48,22 @@ privacy (`xcrun simctl privacy <id> grant all com.efmesh.app`) before launch.
 - The official map artwork never ships (`sync-map.sh` refuses it). Protobufs stay as generated from the pin.
 - No real radio, no transmissions in tests: simulated radios over TCP or the in-kit fake radio only.
 
+## Taking a contribution
+
+`main` is the public history: it tracks `main` of https://github.com/efmesh/app-ios (remote `efmesh`; in a fresh clone
+`origin` plays that role). A pull request merges like any other branch:
+
+```sh
+git fetch efmesh pull/<n>/head:pr-<n>   # the pull request's commits, as local branch pr-<n>
+git switch pr-<n>                       # then run the tests: the EFMeshKit self-test above
+git switch main && git merge --no-ff pr-<n>
+sh ../efmesh-app/scripts/prepush-scan.sh .   # maintainers, before every push: scans the tree and the new commits
+git push efmesh main                    # maintainer step
+```
+
+Keep the contributor's commits (no squash or rebase unless they ask). Files the maintainers keep out of git stay
+out: nothing merged may add home paths, personal names or e-mail addresses, or the official map artwork.
+
 ## Where to start reading
 
 1. `README.md`, `BUILD.md`.
